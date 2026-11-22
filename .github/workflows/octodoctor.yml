@@ -18,7 +18,7 @@ jobs:
           fetch-depth: 0 # Fetch full history for better diffs
           persist-credentials: false
 
-      - uses: thatmlopsguy/octodoctor-argocd@9d0febbd362e9dd5bf000ac3c97a53c52ef3fc0d # fix-agents-skills-symlink (v0.6.0 + symlink fix)
+      - uses: thatmlopsguy/octodoctor-argocd@3858ec1eb56aa03e0087c6d242205382c07eefbd # action-config-file (v0.6.0 + symlink fix + config-file input)
         with:
           directory: argocd
           fail-on: high
