@@ -26,3 +26,5 @@ spec:
     # - 'https://charts.external-secrets.io'
     # - 'https://kubernetes.github.io/**'
     # - 'https://metallb.github.io/metallb'
+    # - 'ghcr.io/octopusdeploy/charts'
+    # - 'docker.gitea.com/charts'

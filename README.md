@@ -30,11 +30,19 @@
 
 ## Introduction
 
-Welcome to **DoKa Seca** - Distributed Orchestration Kubernetes Automation with Scalable Edge Computing Applications - a comprehensive framework for bootstrapping cloud-native platforms using Kubernetes in Docker (Kind)!
+Welcome to **DoKa Seca** - Distributed Orchestration Kubernetes Automation with Scalable Edge Computing Applications - a
+comprehensive framework for bootstrapping cloud-native platforms using Kubernetes in Docker (Kind)!
 
-DoKa Seca provides an opinionated, production-ready framework that automates the entire platform bootstrap process using Kind clusters. Rather than just being a collection of configurations, it's a complete platform engineering solution that provisions infrastructure, installs essential tooling, configures GitOps workflows, and sets up observability - all with a single command, in your local "dry dock" environment.
+DoKa Seca provides an opinionated, production-ready framework that automates the entire platform bootstrap process using
+Kind clusters. Rather than just being a collection of configurations, it's a complete platform engineering solution that
+provisions infrastructure, installs essential tooling, configures GitOps workflows, and sets up observability - all with
+a single command, in your local "dry dock" environment.
 
-This project serves as both a personal learning journey into modern DevOps practices and a comprehensive resource for platform engineers and developers interested in rapidly spinning up production-grade Kubernetes environments. Here you'll find real-world implementations of GitOps workflows, infrastructure as code, observability stacks, and cloud-native security practices - all designed to run efficiently in local development or homelab environments while following enterprise-grade patterns and best practices.
+This project serves as both a personal learning journey into modern DevOps practices and a comprehensive resource for
+platform engineers and developers interested in rapidly spinning up production-grade Kubernetes environments. Here
+you'll find real-world implementations of GitOps workflows, infrastructure as code, observability stacks, and
+cloud-native security practices - all designed to run efficiently in local development or homelab environments while
+following enterprise-grade patterns and best practices.
 
 DoKa Seca consists of 5 GitHub repositories:
 
@@ -53,11 +61,13 @@ The Catalog is a library of curated Helm charts to create Kubernetes resources v
 All addons are managed through ArgoCD ApplicationSets located in the `argocd/appsets/` directory. Each addon can be
 enabled by setting the appropriate cluster labels and environment variables.
 
-For detailed instructions on how to deploy and manage these addons using ArgoCD, please refer to the [Doka Seca Addons Documentation](https://thatmlopsguy.github.io/dokaseca-control-plane/).
+For detailed instructions on how to deploy and manage these addons using ArgoCD, please refer to the
+[Doka Seca Addons Documentation](https://thatmlopsguy.github.io/dokaseca-control-plane/).
 
 ## Contributing
 
-Contributions to DoKa Seca are welcome! If you have an addon you'd like to contribute, please follow the guidelines outlined in the [Contributing Guide](CONTRIBUTING.md) and submit a pull request.
+Contributions to DoKa Seca are welcome! If you have an addon you'd like to contribute, please follow the guidelines
+outlined in the [Contributing Guide](CONTRIBUTING.md) and submit a pull request.
 
 ## License
 
