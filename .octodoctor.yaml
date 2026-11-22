@@ -1,0 +1,5 @@
+version: 1
+ignore:
+  # Ignore a whole rule
+  - rule: R99
+    reason: One ApplicationSet per application is our convention
