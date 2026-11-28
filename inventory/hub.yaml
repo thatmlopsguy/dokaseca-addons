@@ -1,5 +1,5 @@
 ---
-# Addon versions for the Argo CD cluster named `hub`. One file per cluster: inventory/<cluster_name>/addons.yaml
+# Addon versions for the Argo CD cluster named `hub`. One file per cluster: inventory/<cluster_name>.yaml
 #
 # Convention:
 #   - One key per addon under `addons`, named like the ApplicationSet without the `addons-` prefix
@@ -12,7 +12,7 @@
 # Kargo updates it with:
 #   - uses: yaml-update
 #     config:
-#       path: ./out/inventory/<cluster_name>/addons.yaml
+#       path: ./out/inventory/<cluster_name>.yaml
 #       updates:
 #         - key: addons.<key>.version
 #           value: <new version>
