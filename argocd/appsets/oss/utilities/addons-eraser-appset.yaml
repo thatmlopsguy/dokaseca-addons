@@ -11,29 +11,30 @@ spec:
     - merge:
         mergeKeys: [server]
         generators:
+          # Defaults for every cluster with the addon enabled
           - clusters:
+              selector:
+                matchLabels:
+                  enable_eraser: 'true'
               values:
                 addonChart: eraser
                 addonChartVersion: 1.4.1
                 addonChartRepository: https://eraser-dev.github.io/eraser/charts
                 addonChartNamespace: eraser-system
-              selector:
-                matchExpressions:
-                  - key: enable_eraser
-                    operator: In
-                    values: ['true']
-          - clusters:
-              selector:
-                matchLabels:
-                  environment: dev
-              values:
-                addonChartVersion: 1.4.1 # promote this
-          - clusters:
-              selector:
-                matchLabels:
-                  environment: prod
-              values:
-                addonChartVersion: 1.4.1
+          # Per-cluster override from inventory/<cluster_name>/addons.yaml in the cluster's addons repo
+          - matrix:
+              generators:
+                - clusters:
+                    selector:
+                      matchLabels:
+                        enable_eraser: 'true'
+                - git:
+                    repoURL: '{{metadata.annotations.addons_repo_url}}'
+                    revision: '{{metadata.annotations.addons_repo_revision}}'
+                    files:
+                      - path: 'inventory/{{name}}/addons.yaml'
+                    values:
+                      addonChartVersion: '{{addons.eraser.version}}'
   template:
     metadata:
       name: addon-{{name}}-{{values.addonChart}}

@@ -1,0 +1,20 @@
+---
+# Addon chart versions for this cluster. One file per cluster: inventory/<cluster_name>/addons.yaml
+#
+# Convention:
+#   - One key per addon under `addons`, named exactly like the appset's `addonChart` value.
+#   - Each addon only holds `version` (the Helm chart version), so tooling has one predictable path:
+#       addons.<addonChart>.version
+#   - Keep entries sorted alphabetically to keep diffs and automated updates clean.
+#
+# ApplicationSets read it with:  '{{addons.<addonChart>.version}}'
+# Kargo updates it with:
+#   - uses: yaml-update
+#     config:
+#       path: ./out/inventory/<cluster_name>/addons.yaml
+#       updates:
+#         - key: addons.<addonChart>.version
+#           value: <new chart version>
+addons:
+  eraser:
+    version: 1.4.1
