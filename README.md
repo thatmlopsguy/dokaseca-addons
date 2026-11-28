@@ -58,8 +58,10 @@ The Catalog is a library of curated Helm charts to create Kubernetes resources v
 
 ## Usage
 
-All addons are managed through ArgoCD ApplicationSets located in the `argocd/appsets/` directory. Each addon can be
-enabled by setting the appropriate cluster labels and environment variables.
+All addons are managed through ArgoCD ApplicationSets located in the `argocd/appsets/` directory. An addon is deployed
+on a cluster when the cluster has its `enable_<addon>: 'true'` label and the cluster's inventory file,
+`inventory/<cluster_name>/addons.yaml`, pins a version for it (`addons.<addon>.version`). Bump or promote an addon by
+changing that version; versions marked `# promote this` are updated automatically by `src/argocd-promoter.py`.
 
 For detailed instructions on how to deploy and manage these addons using ArgoCD, please refer to the
 [Doka Seca Addons Documentation](https://thatmlopsguy.github.io/dokaseca-control-plane/).

@@ -8,32 +8,27 @@ spec:
   syncPolicy:
     preserveResourcesOnDeletion: false
   generators:
-    - merge:
-        mergeKeys: [server]
+    # Clusters with the addon enabled, joined with their inventory/<cluster_name>/addons.yaml
+    - matrix:
         generators:
           - clusters:
+              selector:
+                matchLabels:
+                  enable_gitops_promoter: 'true'
               values:
                 addonChart: gitops-promoter
-                addonChartVersion: 0.4.2
                 addonChartRepository: https://argoproj-labs.github.io/gitops-promoter-helm
                 addonChartNamespace: promoter-system
-              selector:
-                matchExpressions:
-                  - key: enable_gitops_promoter
-                    operator: In
-                    values: ['true']
-          - clusters:
-              selector:
-                matchLabels:
-                  environment: dev
-              values:
-                addonChartVersion: 0.28.0 # promote this
-          - clusters:
-              selector:
-                matchLabels:
-                  environment: prod
-              values:
-                addonChartVersion: 0.4.2
+          - git:
+              repoURL: '{{metadata.annotations.addons_repo_url}}'
+              revision: '{{metadata.annotations.addons_repo_revision}}'
+              files:
+                - path: 'inventory/{{name}}/addons.yaml'
+      # Skip clusters whose inventory does not pin a version for this addon
+      selector:
+        matchExpressions:
+          - key: addons.gitops-promoter.version
+            operator: Exists
   template:
     metadata:
       name: addon-{{name}}-{{values.addonChart}}
@@ -45,7 +40,7 @@ spec:
           ref: values
         - chart: '{{values.addonChart}}'
           repoURL: '{{values.addonChartRepository}}'
-          targetRevision: '{{values.addonChartVersion}}'
+          targetRevision: '{{addons.gitops-promoter.version}}'
           helm:
             releaseName: '{{values.addonChart}}'
             ignoreMissingValueFiles: true

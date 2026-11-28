@@ -8,32 +8,27 @@ spec:
   syncPolicy:
     preserveResourcesOnDeletion: false
   generators:
-    - merge:
-        mergeKeys: [server]
+    # Clusters with the addon enabled, joined with their inventory/<cluster_name>/addons.yaml
+    - matrix:
         generators:
           - clusters:
+              selector:
+                matchLabels:
+                  enable_atlas_operator: 'true'
               values:
                 addonChart: atlas-operator
-                addonChartVersion: 0.7.4
                 addonChartRepository: ghcr.io/ariga/charts
                 addonChartNamespace: atlas-operator
-              selector:
-                matchExpressions:
-                  - key: enable_atlas_operator
-                    operator: In
-                    values: ['true']
-          - clusters:
-              selector:
-                matchLabels:
-                  environment: dev
-              values:
-                addonChartVersion: 0.8.4 # promote this
-          - clusters:
-              selector:
-                matchLabels:
-                  environment: prod
-              values:
-                addonChartVersion: 0.7.4
+          - git:
+              repoURL: '{{metadata.annotations.addons_repo_url}}'
+              revision: '{{metadata.annotations.addons_repo_revision}}'
+              files:
+                - path: 'inventory/{{name}}/addons.yaml'
+      # Skip clusters whose inventory does not pin a version for this addon
+      selector:
+        matchExpressions:
+          - key: addons.atlas-operator.version
+            operator: Exists
   template:
     metadata:
       name: addon-{{name}}-{{values.addonChart}}
@@ -45,7 +40,7 @@ spec:
           ref: values
         - chart: '{{values.addonChart}}'
           repoURL: '{{values.addonChartRepository}}'
-          targetRevision: '{{values.addonChartVersion}}'
+          targetRevision: '{{addons.atlas-operator.version}}'
           helm:
             releaseName: '{{values.addonChart}}'
             ignoreMissingValueFiles: true

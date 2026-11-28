@@ -8,35 +8,26 @@ spec:
   syncPolicy:
     preserveResourcesOnDeletion: false
   generators:
-    - merge:
-        mergeKeys: [server]
+    # Clusters with the addon enabled, joined with their inventory/<cluster_name>/addons.yaml
+    - matrix:
         generators:
           - clusters:
-              values:
-                addonKustomize: parca
-                addonKustomizeNamespace: parca-system
-                addonKustomizeVersion: v0.25.0
-              selector:
-                matchExpressions:
-                  - key: enable_parca
-                    operator: In
-                    values: ['true']
-          - clusters:
               selector:
                 matchLabels:
-                  environment: dev
+                  enable_parca: 'true'
               values:
                 addonKustomize: parca
                 addonKustomizeNamespace: parca
-                addonKustomizeVersion: v0.25.0
-          - clusters:
-              selector:
-                matchLabels:
-                  environment: prod
-              values:
-                addonKustomize: parca
-                addonKustomizeNamespace: parca
-                addonKustomizeVersion: v0.25.0
+          - git:
+              repoURL: '{{metadata.annotations.addons_repo_url}}'
+              revision: '{{metadata.annotations.addons_repo_revision}}'
+              files:
+                - path: 'inventory/{{name}}/addons.yaml'
+      # Skip clusters whose inventory does not pin a version for this addon
+      selector:
+        matchExpressions:
+          - key: addons.parca.version
+            operator: Exists
   template:
     metadata:
       name: addon-{{name}}-{{values.addonKustomize}}
@@ -44,7 +35,7 @@ spec:
       project: addons
       source:
           repoURL: '{{metadata.annotations.addons_repo_url}}'
-          path: 'kustomize/{{values.addonKustomize}}/{{values.addonKustomizeVersion}}'
+          path: 'kustomize/{{values.addonKustomize}}/{{addons.parca.version}}'
           targetRevision: '{{metadata.annotations.addons_repo_revision}}'
       destination:
         namespace: '{{values.addonKustomizeNamespace}}'

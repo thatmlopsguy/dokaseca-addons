@@ -8,32 +8,27 @@ spec:
   syncPolicy:
     preserveResourcesOnDeletion: false
   generators:
-    - merge:
-        mergeKeys: [server]
+    # Clusters with the addon enabled, joined with their inventory/<cluster_name>/addons.yaml
+    - matrix:
         generators:
           - clusters:
+              selector:
+                matchLabels:
+                  enable_alertmanager: 'true'
               values:
                 addonChart: alertmanager
-                addonChartVersion: 1.34.0
                 addonChartRepository: https://prometheus-community.github.io/helm-charts
                 addonChartNamespace: monitoring
-              selector:
-                matchExpressions:
-                  - key: enable_alertmanager
-                    operator: In
-                    values: ['true']
-          - clusters:
-              selector:
-                matchLabels:
-                  environment: dev
-              values:
-                addonChartVersion: 2.1.4 # promote this
-          - clusters:
-              selector:
-                matchLabels:
-                  environment: prod
-              values:
-                addonChartVersion: 1.34.0
+          - git:
+              repoURL: '{{metadata.annotations.addons_repo_url}}'
+              revision: '{{metadata.annotations.addons_repo_revision}}'
+              files:
+                - path: 'inventory/{{name}}/addons.yaml'
+      # Skip clusters whose inventory does not pin a version for this addon
+      selector:
+        matchExpressions:
+          - key: addons.alertmanager.version
+            operator: Exists
   template:
     metadata:
       name: addon-{{name}}-{{values.addonChart}}
@@ -45,7 +40,7 @@ spec:
           ref: values
         - chart: '{{values.addonChart}}'
           repoURL: '{{values.addonChartRepository}}'
-          targetRevision: '{{values.addonChartVersion}}'
+          targetRevision: '{{addons.alertmanager.version}}'
           helm:
             releaseName: '{{values.addonChart}}'
             ignoreMissingValueFiles: true

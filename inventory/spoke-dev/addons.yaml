@@ -1,0 +1,365 @@
+---
+# Addon versions for the Argo CD cluster named `spoke-dev`. One file per cluster: inventory/<cluster_name>/addons.yaml
+#
+# Convention:
+#   - One key per addon under `addons`, named like the ApplicationSet without the `addons-` prefix
+#     (argocd/appsets/**/addons-<key>-appset.yaml), holding only `version`:  addons.<key>.version
+#   - An addon is deployed on a cluster only when the cluster has the `enable_<addon>: 'true'` label
+#     AND this file pins a version for it. Removing the entry removes the addon from the cluster.
+#   - `# promote this` marks versions bumped automatically by src/argocd-promoter.py.
+#   - Keep entries sorted alphabetically to keep diffs and automated updates clean.
+#
+# Kargo updates it with:
+#   - uses: yaml-update
+#     config:
+#       path: ./out/inventory/<cluster_name>/addons.yaml
+#       updates:
+#         - key: addons.<key>.version
+#           value: <new version>
+addons:
+  airflow:
+    version: 1.22.0 # promote this
+  alertmanager:
+    version: 2.1.4 # promote this
+  alloy:
+    version: 1.15.0 # promote this
+  altinity-clickhouse-operator:
+    version: 0.27.4 # promote this
+  argo-cd:
+    version: 10.11.6 # promote this
+  argo-cd-image-updater:
+    version: 1.4.0 # promote this
+  argo-events:
+    version: 2.4.27 # promote this
+  argo-rollouts:
+    version: 2.43.8 # promote this
+  argo-workflows:
+    version: 2.0.15 # promote this
+  argocd-rbac-operator:
+    version: 0.4.5 # promote this
+  arize-phoenix:
+    version: 7.0.6 # promote this
+  atlantis:
+    version: 6.2.0 # promote this
+  atlas-operator:
+    version: 0.8.4 # promote this
+  azure-service-operator:
+    version: 2.12.0 # promote this
+  backstage:
+    version: 0.3.1 # promote this
+  ballast:
+    version: 0.6.0 # promote this
+  capi-operator:
+    version: 0.30.0 # promote this
+  capsule:
+    version: 0.12.4 # promote this
+  cert-manager:
+    version: 1.21.3 # promote this
+  chaos-mesh:
+    version: 2.8.7 # promote this
+  chartmuseum:
+    version: 3.10.4 # promote this
+  cilium:
+    version: 1.20.4 # promote this
+  clickhouse-operator:
+    version: 0.0.8 # promote this
+  cloudnative-pg:
+    version: 0.29.1 # promote this
+  connaisseur:
+    version: 2.13.1 # promote this
+  cost-intelligence-argocd:
+    version: 0.2.0 # promote this
+  crossplane:
+    version: 2.3.0 # promote this
+  dagster:
+    version: 1.13.28 # promote this
+  dapr:
+    version: 1.19.1 # promote this
+  dapr-dashboard:
+    version: 0.15.0 # promote this
+  datahub:
+    version: 0.6.21 # promote this
+  dependency-track:
+    version: 2.9.0 # promote this
+  devlake:
+    version: 1.0.3 # promote this
+  envoy:
+    version: 1.9.3 # promote this
+  envoy-ai-gateway:
+    version: v0.5.0 # promote this
+  eraser:
+    version: 1.4.1
+  external-secrets:
+    version: 2.14.0 # promote this
+  fake-gpu-operator:
+    version: 0.0.74 # promote this
+  falco:
+    version: 9.2.2 # promote this
+  falcosidekick:
+    version: 0.14.1 # promote this
+  flink-operator:
+    version: 1.13.0 # promote this
+  fluentbit:
+    version: 0.58.3 # promote this
+  forgejo:
+    version: 17.3.3 # promote this
+  gateway-api:
+    version: v1.4.0 # promote this
+  gateways:
+    version: 0.1.3 # promote this
+  gitea:
+    version: 12.7.0 # promote this
+  gitops-promoter:
+    version: 0.28.0 # promote this
+  goldilocks:
+    version: 11.2.0 # promote this
+  grafana:
+    version: 11.3.6 # promote this
+  grafana-operator:
+    version: 5.25.0 # promote this
+  harbor:
+    version: 1.19.4 # promote this
+  headlamp:
+    version: 0.46.0 # promote this
+  helm-dashboard:
+    version: 2.1.3 # promote this
+  ingress-nginx:
+    version: 4.15.1 # promote this
+  inspektor-gadget:
+    version: 0.50.1 # promote this
+  istio:
+    version: 1.30.7 # promote this
+  jaeger:
+    version: 4.16.1 # promote this
+  k6-operator:
+    version: 4.7.0 # promote this
+  k8s-monitoring:
+    version: 4.0.0 # promote this
+  kafbat-ui:
+    version: 1.6.5 # promote this
+  kai-scheduler:
+    version: v0.9.18 # promote this
+  kargo:
+    version: 1.12.5 # promote this
+  karpor:
+    version: 0.7.8 # promote this
+  keda:
+    version: 2.21.0 # promote this
+  keda-addons-http:
+    version: 0.16.0 # promote this
+  keda-kaito-scaler:
+    version: 0.7.3 # promote this
+  kepler:
+    version: 0.6.2 # promote this
+  keptn:
+    version: 0.11.0 # promote this
+  kgateway:
+    version: 2.4.7 # promote this
+  kiali-operator:
+    version: 2.34.0 # promote this
+  kokumi:
+    version: v0.14.0 # promote this
+  komoplane:
+    version: 0.1.8 # promote this
+  kor:
+    version: 0.2.14 # promote this
+  koreo:
+    version: 0.1.3 # promote this
+  kro:
+    version: 0.9.4 # promote this
+  kro-rgds:
+    version: 0.1.0 # promote this
+  kube-green:
+    version: 0.7.1 # promote this
+  kube-prometheus-stack:
+    version: 92.16.2 # promote this
+  kube-state-metrics:
+    version: 8.8.0 # promote this
+  kube-vip:
+    version: 0.11.2 # promote this
+  kubeai:
+    version: 0.23.2 # promote this
+  kubearmor:
+    version: 1.7.6 # promote this
+  kubeflow-trainer:
+    version: 2.2.0 # promote this
+  kuberay-operator:
+    version: 1.7.1 # promote this
+  kubernetes-replicator:
+    version: 2.12.3 # promote this
+  kubescape:
+    version: 1.26.4 # promote this
+  kueue:
+    version: 0.17.0 # promote this
+  kuik:
+    version: 2.2.1 # promote this
+  kured:
+    version: 6.1.0 # promote this
+  kwok:
+    version: 0.2.0 # promote this
+  kyverno:
+    version: 3.9.2 # promote this
+  kyverno-policies:
+    version: 3.9.2 # promote this
+  kyverno-policy-reporter:
+    version: 3.11.2 # promote this
+  langfuse:
+    version: 2.2.0 # promote this
+  langtrace:
+    version: 1.1.2 # promote this
+  litellm:
+    version: 1.106.6 # promote this
+  litellm-operator:
+    version: 1.1.2 # promote this
+  litmus:
+    version: 3.30.0 # promote this
+  llm-d:
+    version: 1.0.23 # promote this
+  llmkube:
+    version: 0.7.7 # promote this
+  logging-operator:
+    version: 5.1.1 # promote this
+  loki:
+    version: 7.5.0 # promote this
+  longhorn:
+    version: 1.13.0 # promote this
+  lws:
+    version: 0.8.0 # promote this
+  mariadb-operator:
+    version: 26.3.0 # promote this
+  metallb:
+    version: 0.16.1 # promote this
+  metrics-server:
+    version: 3.13.0 # promote this
+  minio-operator:
+    version: 7.0.0 # promote this
+  mlflow:
+    version: 1.11.7 # promote this
+  nats:
+    version: 2.15.2 # promote this
+  ngrok:
+    version: 0.24.2 # promote this
+  nvidia-device-plugin:
+    version: 0.18.0 # promote this
+  nvidia-gpu-operator:
+    version: 25.10.1 # promote this
+  oauth2-proxy:
+    version: 10.4.2 # promote this
+  ollama:
+    version: 1.54.0 # promote this
+  oneuptime:
+    version: 10.0.39 # promote this
+  oneuptime-agent:
+    version: 10.0.39 # promote this
+  open-dora:
+    version: 0.4.0 # promote this
+  open-feature:
+    version: 0.9.4 # promote this
+  opencost:
+    version: 2.5.33 # promote this
+  openebs:
+    version: 4.6.2 # promote this
+  openfga:
+    version: 0.3.19 # promote this
+  openobserve:
+    version: 0.20.1 # promote this
+  opensearch:
+    version: 3.9.0 # promote this
+  opensearch-dashboards:
+    version: 3.9.0 # promote this
+  otel-operator:
+    version: 0.128.0 # promote this
+  paralus:
+    version: 0.3.1 # promote this
+  parca:
+    version: v0.25.0
+  perses:
+    version: 0.24.0 # promote this
+  polaris:
+    version: 6.0.1 # promote this
+  policy-controller:
+    version: 0.10.8 # promote this
+  prometheus-adapter:
+    version: 5.3.0 # promote this
+  prometheus-node-exporter:
+    version: 4.60.1 # promote this
+  pyroscope:
+    version: 2.4.2 # promote this
+  rabbitmq-operator:
+    version: 4.4.34 # promote this
+  radar:
+    version: 1.19.0 # promote this
+  rbac-manager:
+    version: 2.0.0 # promote this
+  reflector:
+    version: 10.0.70 # promote this
+  reloader:
+    version: 2.2.19 # promote this
+  report-portal:
+    version: 26.10.26 # promote this
+  rook-ceph-operator:
+    version: 1.21.1 # promote this
+  rustfs:
+    version: 0.0.92
+  secrets-store-csi-driver:
+    version: 1.6.0 # promote this
+  semaphore:
+    version: 16.1.2 # promote this
+  signoz:
+    version: 0.148.0 # promote this
+  skupper:
+    version: 2.2.4 # promote this
+  sloth:
+    version: 0.16.0 # promote this
+  slurm-operator:
+    version: v1.0.2 # promote this
+  spark-operator:
+    version: 2.5.0 # promote this
+  spegel:
+    version: 0.6.0 # promote this
+  strimzi:
+    version: 1.3.0 # promote this
+  superset:
+    version: 0.22.8 # promote this
+  tempo:
+    version: 1.24.4 # promote this
+  temporal:
+    version: 1.7.0 # promote this
+  tetragon:
+    version: 1.8.0 # promote this
+  tracee:
+    version: 0.24.1 # promote this
+  traefik:
+    version: 42.2.0 # promote this
+  trino:
+    version: 1.45.0 # promote this
+  trivy:
+    version: 0.38.1 # promote this
+  trust-manager:
+    version: 0.26.0 # promote this
+  uptrace:
+    version: 2.0.2 # promote this
+  vcluster:
+    version: 0.37.6 # promote this
+  vector:
+    version: 0.61.0 # promote this
+  velero:
+    version: 12.2.2 # promote this
+  velero-ui:
+    version: 0.14.0 # promote this
+  victoria-logs:
+    version: 0.13.10 # promote this
+  victoria-metrics-k8s-stack:
+    version: 0.97.0 # promote this
+  victoria-traces:
+    version: 0.1.12 # promote this
+  vllm-stack:
+    version: 0.1.13 # promote this
+  volcano:
+    version: 1.14.1 # promote this
+  weaviate:
+    version: 17.8.3 # promote this
+  yunikorn:
+    version: 1.8.0 # promote this
+  zipkin:
+    version: 0.4.0 # promote this

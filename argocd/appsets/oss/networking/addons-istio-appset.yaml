@@ -20,32 +20,27 @@ spec:
                   syncWave: '2'
                 - chart: ztunnel
                   syncWave: '3'
-          - merge:
-              mergeKeys: [server]
+          # Clusters with the addon enabled, joined with their inventory/<cluster_name>/addons.yaml
+          - matrix:
               generators:
                 - clusters:
+                    selector:
+                      matchLabels:
+                        enable_istio: 'true'
                     values:
                       addonChart: istio
-                      addonChartVersion: 1.28.0
                       addonChartRepository: https://istio-release.storage.googleapis.com/charts
                       addonChartNamespace: istio-system
-                    selector:
-                      matchExpressions:
-                        - key: enable_istio
-                          operator: In
-                          values: ['true']
-                - clusters:
-                    selector:
-                      matchLabels:
-                        environment: dev
-                    values:
-                      addonChartVersion: 1.30.7 # promote this
-                - clusters:
-                    selector:
-                      matchLabels:
-                        environment: prod
-                    values:
-                      addonChartVersion: 1.24.3
+                - git:
+                    repoURL: '{{metadata.annotations.addons_repo_url}}'
+                    revision: '{{metadata.annotations.addons_repo_revision}}'
+                    files:
+                      - path: 'inventory/{{name}}/addons.yaml'
+      # Skip clusters whose inventory does not pin a version for this addon
+      selector:
+        matchExpressions:
+          - key: addons.istio.version
+            operator: Exists
   template:
     metadata:
       name: addon-{{name}}-{{values.addonChart}}-{{chart}}
@@ -59,7 +54,7 @@ spec:
           ref: values
         - chart: '{{chart}}'
           repoURL: '{{values.addonChartRepository}}'
-          targetRevision: '{{values.addonChartVersion}}'
+          targetRevision: '{{addons.istio.version}}'
           helm:
             releaseName: '{{values.addonChart}}-{{chart}}'
             ignoreMissingValueFiles: true

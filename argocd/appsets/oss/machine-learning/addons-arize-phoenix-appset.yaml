@@ -8,33 +8,28 @@ spec:
   syncPolicy:
     preserveResourcesOnDeletion: false
   generators:
-    - merge:
-        mergeKeys: [server]
+    # Clusters with the addon enabled, joined with their inventory/<cluster_name>/addons.yaml
+    - matrix:
         generators:
           - clusters:
+              selector:
+                matchLabels:
+                  enable_arize_phoenix: 'true'
               values:
                 addonChart: phoenix-helm
-                addonChartVersion: 7.0.6
                 addonChartRepository: registry-1.docker.io/arizephoenix/
                 addonChartNamespace: phoenix
                 addonChartName: phoenix
-              selector:
-                matchExpressions:
-                  - key: enable_arize_phoenix
-                    operator: In
-                    values: ['true']
-          - clusters:
-              selector:
-                matchLabels:
-                  environment: dev
-              values:
-                addonChartVersion: 7.0.6 # promote this
-          - clusters:
-              selector:
-                matchLabels:
-                  environment: prod
-              values:
-                addonChartVersion: 7.0.6
+          - git:
+              repoURL: '{{metadata.annotations.addons_repo_url}}'
+              revision: '{{metadata.annotations.addons_repo_revision}}'
+              files:
+                - path: 'inventory/{{name}}/addons.yaml'
+      # Skip clusters whose inventory does not pin a version for this addon
+      selector:
+        matchExpressions:
+          - key: addons.arize-phoenix.version
+            operator: Exists
   template:
     metadata:
       name: addon-{{name}}-{{values.addonChart}}
@@ -46,7 +41,7 @@ spec:
           ref: values
         - chart: '{{values.addonChart}}'
           repoURL: '{{values.addonChartRepository}}'
-          targetRevision: '{{values.addonChartVersion}}'
+          targetRevision: '{{addons.arize-phoenix.version}}'
           helm:
             releaseName: '{{values.addonChart}}'
             ignoreMissingValueFiles: true

@@ -10,36 +10,29 @@ spec:
   syncPolicy:
     preserveResourcesOnDeletion: false
   generators:
-    - merge:
-        mergeKeys: [server]
+    # Clusters with the addon enabled, joined with their inventory/<cluster_name>/addons.yaml
+    - matrix:
         generators:
           - clusters:
+              selector:
+                matchLabels:
+                  enable_metallb: 'true'
               values:
                 addonChart: metallb
-                addonChartVersion: 0.14.8
                 addonChartRepository: https://metallb.github.io/metallb
                 addonChartNamespace: metallb-system
                 addonChartRepositoryExtra: https://thatmlopsguy.github.io/helm-charts
                 addonChartExtraVersion: 0.1.0
-              selector:
-                matchExpressions:
-                  - key: enable_metallb
-                    operator: In
-                    values: ['true']
-          - clusters:
-              selector:
-                matchLabels:
-                  environment: dev
-              values:
-                addonChartVersion: 0.16.1 # promote this
-                addonChartExtraVersion: 0.1.0
-          - clusters:
-              selector:
-                matchLabels:
-                  environment: prod
-              values:
-                addonChartVersion: 0.14.8
-                addonChartExtraVersion: 0.1.0
+          - git:
+              repoURL: '{{metadata.annotations.addons_repo_url}}'
+              revision: '{{metadata.annotations.addons_repo_revision}}'
+              files:
+                - path: 'inventory/{{name}}/addons.yaml'
+      # Skip clusters whose inventory does not pin a version for this addon
+      selector:
+        matchExpressions:
+          - key: addons.metallb.version
+            operator: Exists
   template:
     metadata:
       name: addon-{{name}}-{{values.addonChart}}
@@ -51,7 +44,7 @@ spec:
           ref: values
         - chart: '{{values.addonChart}}'
           repoURL: '{{values.addonChartRepository}}'
-          targetRevision: '{{values.addonChartVersion}}'
+          targetRevision: '{{addons.metallb.version}}'
           helm:
             releaseName: '{{values.addonChart}}'
             ignoreMissingValueFiles: true
