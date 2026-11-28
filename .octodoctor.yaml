@@ -1,5 +1,12 @@
 version: 1
 ignore:
   # Ignore a whole rule
+  - rule: R05
+    reason: We intentionally ignore this rule for our setup
+  - rule: R12
+    files:
+      - oss/networking/addons-istio-appset.yaml
+      - oss/storage/addons-rustfs-appset.yaml
+    reason: Testing purposes
   - rule: R99
     reason: One ApplicationSet per application is our convention
