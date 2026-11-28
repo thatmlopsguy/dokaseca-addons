@@ -16,6 +16,9 @@
 #       updates:
 #         - key: addons.<key>.version
 #           value: <new version>
+cluster: standalone
+cloud: local
+region: local
 addons:
   airflow:
     version: 1.22.0 # promote this
