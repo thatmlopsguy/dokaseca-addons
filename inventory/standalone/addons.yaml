@@ -17,4 +17,4 @@
 #           value: <new chart version>
 addons:
   eraser:
-    version: 1.4.1
+    version: 1.4.2
