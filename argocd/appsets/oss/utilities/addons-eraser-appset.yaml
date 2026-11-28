@@ -32,15 +32,15 @@ spec:
   template:
     metadata:
       name: addon-{{name}}-{{values.addonChart}}
-    labels:
-      appset: cluster-addons
-      addon: '{{ values.addonChart }}'
-      k8s_version: '{{ metadata.labels.version }}'
-      environment: '{{ metadata.labels.environment }}'
-      cloud: '{{ metadata.labels.cloud }}'
-      region: '{{ metadata.labels.region }}'
-      cluster_type: '{{ metadata.labels.cluster_type }}'
-      cluster_name: '{{ name }}'
+      labels:
+        appset: cluster-addons
+        addon: '{{ values.addonChart }}'
+        k8s_version: '{{ metadata.labels.version }}'
+        environment: '{{ metadata.labels.environment }}'
+        cloud: '{{ metadata.labels.cloud }}'
+        region: '{{ metadata.labels.region }}'
+        cluster_type: '{{ metadata.labels.cluster_type }}'
+        cluster_name: '{{ name }}'
     spec:
       project: addons
       sources:
