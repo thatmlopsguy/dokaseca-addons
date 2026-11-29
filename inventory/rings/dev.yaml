@@ -37,7 +37,7 @@ addons:
   capi-operator:
     version: 0.30.0
   capsule:
-    version: 0.12.4
+    version: 0.15.2
   cert-manager:
     version: v1.21.3
   chaos-mesh:
