@@ -333,7 +333,7 @@ addons:
   velero-ui:
     version: 0.14.0
   victoria-logs:
-    version: 0.13.10
+    version: 0.13.14
   victoria-metrics-k8s-stack:
     version: 0.97.0
   victoria-traces:
