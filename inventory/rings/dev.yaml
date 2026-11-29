@@ -149,7 +149,7 @@ addons:
   kor:
     version: 0.2.14
   koreo:
-    version: 0.1.3
+    version: 0.1.4
   kro:
     version: 0.9.4
   kro-rgds:
