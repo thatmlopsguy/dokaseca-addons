@@ -25,7 +25,7 @@ addons:
   arize-phoenix:
     version: 7.0.6
   atlantis:
-    version: 6.2.0
+    version: 6.16.2
   atlas-operator:
     version: 0.8.4
   azure-service-operator:
