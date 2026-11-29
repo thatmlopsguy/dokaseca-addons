@@ -215,7 +215,7 @@ addons:
   metallb:
     version: 0.16.1
   metrics-server:
-    version: 3.13.0
+    version: 3.14.0
   minio-operator:
     version: 7.0.0
   mlflow:
