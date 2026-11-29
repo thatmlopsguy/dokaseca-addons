@@ -269,7 +269,7 @@ addons:
   prometheus-node-exporter:
     version: 4.60.1
   pyroscope:
-    version: 2.4.2
+    version: 2.4.4
   rabbitmq-operator:
     version: 4.4.34
   radar:
