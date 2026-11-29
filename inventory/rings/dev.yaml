@@ -245,7 +245,7 @@ addons:
   openebs:
     version: 4.6.2
   openfga:
-    version: 0.3.19
+    version: 0.4.3
   openobserve:
     version: 0.20.1
   opensearch:
