@@ -5,10 +5,12 @@ on:
     branches: [main, develop]
     paths-ignore:
       - ".vscode/**"
+      - "kargo/addons/**"
   pull_request:
     branches: [main, develop]
     paths-ignore:
       - ".vscode/**"
+      - "kargo/addons/**"
 
 jobs:
   pre-commit:
