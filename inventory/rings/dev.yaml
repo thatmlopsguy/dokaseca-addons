@@ -73,6 +73,8 @@ addons:
     version: 1.9.3
   envoy-ai-gateway:
     version: v0.5.0
+  eraser:
+    version: 1.4.2
   external-secrets:
     version: 2.14.0
   fake-gpu-operator:
