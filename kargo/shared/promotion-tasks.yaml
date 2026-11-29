@@ -39,6 +39,8 @@ spec:
         outputs:
           - name: pinned
             fromExpression: addons['${{ vars.addon }}']?.version != nil
+          - name: version
+            fromExpression: string(addons['${{ vars.addon }}']?.version ?? 'none')
 
     # Already pinned: rewrite just the version line
     - uses: yaml-update
@@ -66,6 +68,12 @@ spec:
           - ./out/inventory/rings/${{ vars.ring }}.yaml
           - ./fragments/${{ vars.ring }}-${{ vars.addon }}.yaml
         outFile: ./out/inventory/rings/${{ vars.ring }}.yaml
+
+    # Exposed to the Stage as outputs['<task alias>'].previousVersion, for the commit message and PR title
+    - uses: compose-output
+      as: output
+      config:
+        previousVersion: ${{ task.outputs.current.version }}
 ---
 apiVersion: kargo.akuity.io/v1alpha1
 kind: ClusterPromotionTask
@@ -80,6 +88,10 @@ spec:
     # Addon category (e.g. databases), added as a PR label
     - name: category
     - name: version
+    # Version(s) the rings pinned before this promotion ("none" for a ring the addon is new to),
+    # used in the commit message and PR title
+    - name: previousVersion
+      value: none
     # Human-readable list of the rings updated, used in the commit message and PR title
     - name: rings
     # "true": push a branch, open a PR and wait for it to merge. Anything else: push to gitBranch.
@@ -90,7 +102,7 @@ spec:
       as: commit
       config:
         path: ./out
-        message: "kargo: promote ${{ vars.addon }} addon to ${{ vars.version }} (ring ${{ vars.rings }})"
+        message: "kargo: promote ${{ vars.addon }} addon from ${{ vars.previousVersion }} -> ${{ vars.version }} (ring ${{ vars.rings }})"
 
     # git-commit is Skipped when the rings already pin this version; there is nothing to push or
     # review then, and an empty branch would make GitHub reject the PR (422 "No commits between").
@@ -115,7 +127,7 @@ spec:
         provider: github
         sourceBranch: ${{ task.outputs['push-branch'].branch }}
         targetBranch: ${{ vars.gitBranch }}
-        title: "kargo: promote ${{ vars.addon }} addon to ${{ vars.version }} (ring ${{ vars.rings }})"
+        title: "kargo: promote ${{ vars.addon }} addon from ${{ vars.previousVersion }} -> ${{ vars.version }} (ring ${{ vars.rings }})"
         labels: ["kargo", "addon-promotion", "${{ vars.addon }}", "${{ vars.category }}", "${{ ctx.stage }}"]
 
     - uses: git-wait-for-pr
