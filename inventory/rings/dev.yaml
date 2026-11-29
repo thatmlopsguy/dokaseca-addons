@@ -239,7 +239,7 @@ addons:
   open-dora:
     version: 0.4.0
   open-feature:
-    version: 0.9.4
+    version: v0.9.4
   opencost:
     version: 2.5.35
   openebs:
