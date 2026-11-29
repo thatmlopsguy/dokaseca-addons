@@ -309,7 +309,7 @@ addons:
   tempo:
     version: 1.24.4
   temporal:
-    version: 1.7.0
+    version: 1.8.0
   tetragon:
     version: 1.8.0
   tracee:
