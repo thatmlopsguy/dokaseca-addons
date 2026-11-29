@@ -6,3 +6,5 @@ addons:
     version: 1.4.2
   kwok:
     version: "0.3.0"
+  uptrace:
+    version: "2.1.0"
