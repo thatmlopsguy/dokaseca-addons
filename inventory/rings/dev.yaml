@@ -115,7 +115,7 @@ addons:
   istio:
     version: 1.30.7
   jaeger:
-    version: 4.16.1
+    version: 4.20.1
   k6-operator:
     version: 4.7.0
   k8s-monitoring:
