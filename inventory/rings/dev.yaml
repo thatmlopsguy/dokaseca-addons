@@ -315,7 +315,7 @@ addons:
   tracee:
     version: 0.24.1
   traefik:
-    version: 42.2.0
+    version: 42.4.3
   trino:
     version: 1.45.0
   trivy:
