@@ -189,7 +189,7 @@ addons:
   kyverno-policy-reporter:
     version: 3.11.2
   langfuse:
-    version: 2.2.0
+    version: 2.3.0
   langtrace:
     version: 1.1.2
   litellm:
