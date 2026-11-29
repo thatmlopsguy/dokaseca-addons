@@ -45,7 +45,7 @@ tiers:
   stg:
     color: yellow
     autoPromote: false
-    openPR: false
+    openPR: true
   canary:
     color: orange
     autoPromote: false
