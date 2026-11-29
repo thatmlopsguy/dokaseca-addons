@@ -59,7 +59,7 @@ addons:
   dagster:
     version: 1.13.28
   dapr:
-    version: 1.19.1
+    version: 1.19.2
   dapr-dashboard:
     version: 0.15.0
   datahub:
