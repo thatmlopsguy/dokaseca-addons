@@ -297,7 +297,7 @@ addons:
   sloth:
     version: 0.16.0
   slurm-operator:
-    version: v1.0.2
+    version: 1.3.0
   spark-operator:
     version: 2.5.0
   spegel:
