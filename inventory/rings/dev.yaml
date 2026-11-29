@@ -17,7 +17,7 @@ addons:
   argo-events:
     version: 2.4.27
   argo-rollouts:
-    version: 2.43.8
+    version: 2.43.12
   argo-workflows:
     version: 2.0.15
   argocd-rbac-operator:
