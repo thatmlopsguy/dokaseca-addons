@@ -90,22 +90,24 @@ spec:
         path: ./out
         message: "kargo: promote ${{ vars.addon }} addon to ${{ vars.version }} (ring ${{ vars.rings }})"
 
+    # git-commit is Skipped when the rings already pin this version; there is nothing to push or
+    # review then, and an empty branch would make GitHub reject the PR (422 "No commits between").
     - uses: git-push
       as: push-direct
-      if: ${{ success() && vars.openPR != 'true' }}
+      if: ${{ success() && status('commit') == 'Succeeded' && vars.openPR != 'true' }}
       config:
         path: ./out
 
     - uses: git-push
       as: push-branch
-      if: ${{ success() && vars.openPR == 'true' }}
+      if: ${{ success() && status('commit') == 'Succeeded' && vars.openPR == 'true' }}
       config:
         path: ./out
         generateTargetBranch: true
 
     - uses: git-open-pr
       as: open-pr
-      if: ${{ success() && vars.openPR == 'true' }}
+      if: ${{ success() && status('commit') == 'Succeeded' && vars.openPR == 'true' }}
       config:
         repoURL: ${{ vars.gitRepoURL }}
         provider: github
@@ -116,7 +118,7 @@ spec:
 
     - uses: git-wait-for-pr
       as: wait-for-pr
-      if: ${{ success() && vars.openPR == 'true' }}
+      if: ${{ success() && status('commit') == 'Succeeded' && vars.openPR == 'true' }}
       config:
         repoURL: ${{ vars.gitRepoURL }}
         prNumber: ${{ task.outputs['open-pr'].pr.id }}
