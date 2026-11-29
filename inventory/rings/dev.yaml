@@ -345,6 +345,6 @@ addons:
   weaviate:
     version: 17.9.0
   yunikorn:
-    version: 1.8.0
+    version: 1.10.0
   zipkin:
     version: 0.4.0
