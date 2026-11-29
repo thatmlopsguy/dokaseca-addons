@@ -15,7 +15,7 @@ addons:
   argo-cd-image-updater:
     version: 1.4.0
   argo-events:
-    version: 2.4.27
+    version: 2.4.28
   argo-rollouts:
     version: 2.43.12
   argo-workflows:
