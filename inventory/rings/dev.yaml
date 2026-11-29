@@ -95,7 +95,7 @@ addons:
   gitea:
     version: 12.7.0
   gitops-promoter:
-    version: 0.28.0
+    version: 0.29.0
   goldilocks:
     version: 11.2.0
   grafana:
