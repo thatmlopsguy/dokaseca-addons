@@ -4,3 +4,5 @@
 addons:
   eraser:
     version: 1.4.2
+  uptrace:
+    version: "2.1.0"
