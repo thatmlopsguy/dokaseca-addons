@@ -201,7 +201,7 @@ addons:
   llm-d:
     version: 1.0.23
   llmkube:
-    version: 0.7.7
+    version: 0.10.19
   logging-operator:
     version: 5.1.1
   loki:
