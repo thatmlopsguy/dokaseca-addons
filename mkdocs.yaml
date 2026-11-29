@@ -13,6 +13,8 @@ nav:
   - Overview: index.md
   - Catalog: catalog.md
   - Contributing: contributing.md
+  - Architecture Decisions:
+      - "0001: Ring-based addon promotion": adr/0001-ring-based-addon-promotion.md
 
 # Configuration
 theme:

@@ -1,0 +1,6 @@
+---
+# Eraser version for clusters with addon_ring: prod-onprem-canary.
+# Managed by Kargo stage prod-onprem-canary-fleet.
+addons:
+  eraser:
+    version: 1.4.2

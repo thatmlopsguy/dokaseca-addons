@@ -1,0 +1,6 @@
+---
+# Eraser version for clusters with addon_ring: stg-azure.
+# Managed by Kargo stage stg-azure-fleet.
+addons:
+  eraser:
+    version: 1.4.2

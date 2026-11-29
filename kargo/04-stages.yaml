@@ -1,7 +1,5 @@
-# Ring-based pipeline:
-#   dev-fleet → stg-fleet → prod-canary-fleet → prod-us-fleet | prod-apac-fleet | prod-eu-fleet
-# Each stage bumps addons.eraser.version in inventory/rings/<ring>.yaml. Clusters join a ring through the
-# `addon_ring` label on their Argo CD cluster secret, so adding a cluster never requires a change here.
+# Ring-based pipeline: dev -> stg-<provider> -> prod-<provider>-canary -> prod-<provider>-<region>.
+# Each stage updates its ring file; clusters join through their addon_ring label.
 ---
 # Stage 1: dev
 apiVersion: kargo.akuity.io/v1alpha1
@@ -38,11 +36,10 @@ spec:
             - name: rings
               value: dev
 ---
-# Stage 2: stg
 apiVersion: kargo.akuity.io/v1alpha1
 kind: Stage
 metadata:
-  name: stg-fleet
+  name: stg-onprem-fleet
   namespace: eraser-cluster-addon
   annotations:
     kargo.akuity.io/color: yellow
@@ -64,21 +61,20 @@ spec:
             name: addon-repo-checkout
         - task:
             name: addon-version-update
-          as: update-stg
+          as: update-stg-onprem
           vars:
             - name: ring
-              value: stg
+              value: stg-onprem
         - task:
             name: addon-repo-publish
           vars:
             - name: rings
-              value: stg
+              value: stg-onprem
 ---
-# Stage 3: prod canary, gates every production region
 apiVersion: kargo.akuity.io/v1alpha1
 kind: Stage
 metadata:
-  name: prod-canary-fleet
+  name: prod-onprem-canary-fleet
   namespace: eraser-cluster-addon
   annotations:
     kargo.akuity.io/color: orange
@@ -89,7 +85,7 @@ spec:
         name: eraser-charts
       sources:
         stages:
-          - stg-fleet
+          - stg-onprem-fleet
   promotionTemplate:
     spec:
       vars:
@@ -100,21 +96,20 @@ spec:
             name: addon-repo-checkout
         - task:
             name: addon-version-update
-          as: update-prod-canary
+          as: update-prod-onprem-canary
           vars:
             - name: ring
-              value: prod-canary
+              value: prod-onprem-canary
         - task:
             name: addon-repo-publish
           vars:
             - name: rings
-              value: prod-canary
+              value: prod-onprem-canary
 ---
-# Stage 4: prod, fanned out per region from the canary
 apiVersion: kargo.akuity.io/v1alpha1
 kind: Stage
 metadata:
-  name: prod-us-fleet
+  name: prod-onprem-us-fleet
   namespace: eraser-cluster-addon
   annotations:
     kargo.akuity.io/color: red
@@ -125,7 +120,7 @@ spec:
         name: eraser-charts
       sources:
         stages:
-          - prod-canary-fleet
+          - prod-onprem-canary-fleet
   promotionTemplate:
     spec:
       vars:
@@ -136,20 +131,20 @@ spec:
             name: addon-repo-checkout
         - task:
             name: addon-version-update
-          as: update-prod-us
+          as: update-prod-onprem-us
           vars:
             - name: ring
-              value: prod-us
+              value: prod-onprem-us
         - task:
             name: addon-repo-publish
           vars:
             - name: rings
-              value: prod-us
+              value: prod-onprem-us
 ---
 apiVersion: kargo.akuity.io/v1alpha1
 kind: Stage
 metadata:
-  name: prod-apac-fleet
+  name: prod-onprem-eu-fleet
   namespace: eraser-cluster-addon
   annotations:
     kargo.akuity.io/color: red
@@ -160,7 +155,7 @@ spec:
         name: eraser-charts
       sources:
         stages:
-          - prod-canary-fleet
+          - prod-onprem-canary-fleet
   promotionTemplate:
     spec:
       vars:
@@ -171,20 +166,20 @@ spec:
             name: addon-repo-checkout
         - task:
             name: addon-version-update
-          as: update-prod-apac
+          as: update-prod-onprem-eu
           vars:
             - name: ring
-              value: prod-apac
+              value: prod-onprem-eu
         - task:
             name: addon-repo-publish
           vars:
             - name: rings
-              value: prod-apac
+              value: prod-onprem-eu
 ---
 apiVersion: kargo.akuity.io/v1alpha1
 kind: Stage
 metadata:
-  name: prod-eu-fleet
+  name: prod-onprem-apac-fleet
   namespace: eraser-cluster-addon
   annotations:
     kargo.akuity.io/color: red
@@ -195,7 +190,7 @@ spec:
         name: eraser-charts
       sources:
         stages:
-          - prod-canary-fleet
+          - prod-onprem-canary-fleet
   promotionTemplate:
     spec:
       vars:
@@ -206,12 +201,537 @@ spec:
             name: addon-repo-checkout
         - task:
             name: addon-version-update
-          as: update-prod-eu
+          as: update-prod-onprem-apac
           vars:
             - name: ring
-              value: prod-eu
+              value: prod-onprem-apac
         - task:
             name: addon-repo-publish
           vars:
             - name: rings
-              value: prod-eu
+              value: prod-onprem-apac
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: stg-azure-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: yellow
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        stages:
+          - dev-fleet
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-stg-azure
+          vars:
+            - name: ring
+              value: stg-azure
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: rings
+              value: stg-azure
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: prod-azure-canary-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: orange
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        stages:
+          - stg-azure-fleet
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-prod-azure-canary
+          vars:
+            - name: ring
+              value: prod-azure-canary
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: rings
+              value: prod-azure-canary
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: prod-azure-us-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: red
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        stages:
+          - prod-azure-canary-fleet
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-prod-azure-us
+          vars:
+            - name: ring
+              value: prod-azure-us
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: rings
+              value: prod-azure-us
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: prod-azure-eu-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: red
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        stages:
+          - prod-azure-canary-fleet
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-prod-azure-eu
+          vars:
+            - name: ring
+              value: prod-azure-eu
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: rings
+              value: prod-azure-eu
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: prod-azure-apac-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: red
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        stages:
+          - prod-azure-canary-fleet
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-prod-azure-apac
+          vars:
+            - name: ring
+              value: prod-azure-apac
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: rings
+              value: prod-azure-apac
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: stg-gcp-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: yellow
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        stages:
+          - dev-fleet
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-stg-gcp
+          vars:
+            - name: ring
+              value: stg-gcp
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: rings
+              value: stg-gcp
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: prod-gcp-canary-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: orange
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        stages:
+          - stg-gcp-fleet
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-prod-gcp-canary
+          vars:
+            - name: ring
+              value: prod-gcp-canary
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: rings
+              value: prod-gcp-canary
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: prod-gcp-us-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: red
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        stages:
+          - prod-gcp-canary-fleet
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-prod-gcp-us
+          vars:
+            - name: ring
+              value: prod-gcp-us
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: rings
+              value: prod-gcp-us
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: prod-gcp-eu-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: red
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        stages:
+          - prod-gcp-canary-fleet
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-prod-gcp-eu
+          vars:
+            - name: ring
+              value: prod-gcp-eu
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: rings
+              value: prod-gcp-eu
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: prod-gcp-apac-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: red
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        stages:
+          - prod-gcp-canary-fleet
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-prod-gcp-apac
+          vars:
+            - name: ring
+              value: prod-gcp-apac
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: rings
+              value: prod-gcp-apac
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: stg-aws-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: yellow
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        stages:
+          - dev-fleet
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-stg-aws
+          vars:
+            - name: ring
+              value: stg-aws
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: rings
+              value: stg-aws
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: prod-aws-canary-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: orange
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        stages:
+          - stg-aws-fleet
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-prod-aws-canary
+          vars:
+            - name: ring
+              value: prod-aws-canary
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: rings
+              value: prod-aws-canary
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: prod-aws-us-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: red
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        stages:
+          - prod-aws-canary-fleet
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-prod-aws-us
+          vars:
+            - name: ring
+              value: prod-aws-us
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: rings
+              value: prod-aws-us
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: prod-aws-eu-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: red
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        stages:
+          - prod-aws-canary-fleet
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-prod-aws-eu
+          vars:
+            - name: ring
+              value: prod-aws-eu
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: rings
+              value: prod-aws-eu
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: prod-aws-apac-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: red
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        stages:
+          - prod-aws-canary-fleet
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-prod-aws-apac
+          vars:
+            - name: ring
+              value: prod-aws-apac
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: rings
+              value: prod-aws-apac

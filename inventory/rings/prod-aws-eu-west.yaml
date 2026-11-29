@@ -1,0 +1,6 @@
+---
+# Eraser version for clusters with addon_ring: prod-aws-eu.
+# Managed by Kargo stage prod-aws-eu-fleet.
+addons:
+  eraser:
+    version: 1.4.1

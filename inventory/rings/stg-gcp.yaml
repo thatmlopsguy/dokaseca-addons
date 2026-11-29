@@ -1,0 +1,6 @@
+---
+# Eraser version for clusters with addon_ring: stg-gcp.
+# Managed by Kargo stage stg-gcp-fleet.
+addons:
+  eraser:
+    version: 1.4.2

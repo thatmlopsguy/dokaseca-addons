@@ -1,0 +1,6 @@
+---
+# Eraser version for clusters with addon_ring: prod-gcp-eu.
+# Managed by Kargo stage prod-gcp-eu-fleet.
+addons:
+  eraser:
+    version: 1.4.1

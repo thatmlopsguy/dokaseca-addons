@@ -1,0 +1,6 @@
+---
+# Eraser version for clusters with addon_ring: prod-aws-apac.
+# Managed by Kargo stage prod-aws-apac-fleet.
+addons:
+  eraser:
+    version: 1.4.1
