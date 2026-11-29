@@ -72,14 +72,14 @@ spec:
     # Push to feature branch and open PR
     - uses: git-push
       as: push
-      if: ${{ vars.openPR == 'true' }}
+      if: ${{ success() && vars.openPR == 'true' }}
       config:
         path: ./out
         generateTargetBranch: true
 
     - uses: git-open-pr
       as: open-pr
-      if: ${{ vars.openPR == 'true' }}
+      if: ${{ success() && vars.openPR == 'true' }}
       config:
         repoURL: ${{ vars.gitRepoURL }}
         provider: github
@@ -90,7 +90,7 @@ spec:
 
     - uses: git-wait-for-pr
       as: wait-for-pr
-      if: ${{ vars.openPR == 'true' }}
+      if: ${{ success() && vars.openPR == 'true' }}
       config:
         repoURL: ${{ vars.gitRepoURL }}
         prNumber: ${{ task.outputs['open-pr'].pr.id }}
