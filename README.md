@@ -54,7 +54,8 @@ DoKa Seca consists of 5 GitHub repositories:
 | [dokaseca-portal](https://github.com/thatmlopsguy/dokaseca-portal)                 | Backstage project (TBD) (optional)                  |
 | [dokaseca-portal-catalog](https://github.com/thatmlopsguy/dokaseca-portal-catalog) | Backstage Catalog (TBD) (optional)                  |
 
-The Catalog is a library of curated Helm charts to create Kubernetes resources via [gitops bridge](https://github.com/gitops-bridge-dev) using argocd. The list of available addons can be found in the [Catalog](docs/catalog.md).
+The Catalog is a library of curated Helm charts to create Kubernetes resources via [gitops bridge](https://github.com/gitops-bridge-dev) using argocd.
+The list of available addons can be found in the [Catalog](docs/catalog.md).
 
 ## Usage
 
@@ -62,6 +63,9 @@ All addons are managed through ArgoCD ApplicationSets located in the `argocd/app
 An addon is deployed on a cluster when the cluster has its `enable_<addon>: 'true'` label and the cluster's inventory file,
 `inventory/<cluster_name>.yaml`, pins a version for it (`addons.<addon>.version`).
 Bump or promote an addon by changing that version.
+
+Addons onboarded to [Kargo](kargo/README.md) are promoted to **rings** of clusters instead of individual clusters.
+Kargo writes the version into `inventory/rings/<ring>.yaml` and the cluster joins a ring through its `addon_ring` label
 
 For detailed instructions on how to deploy and manage these addons using ArgoCD, please refer to the
 [Doka Seca Addons Documentation](https://thatmlopsguy.github.io/dokaseca-control-plane/).
