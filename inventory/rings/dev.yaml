@@ -151,7 +151,7 @@ addons:
   koreo:
     version: 0.1.4
   kro:
-    version: 0.9.4
+    version: 0.10.0
   kro-rgds:
     version: 0.1.0
   kube-green:
