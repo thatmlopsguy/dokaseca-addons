@@ -279,7 +279,7 @@ addons:
   reflector:
     version: 10.0.70
   reloader:
-    version: 2.2.19
+    version: 2.2.21
   report-portal:
     version: 26.10.26
   rook-ceph-operator:
