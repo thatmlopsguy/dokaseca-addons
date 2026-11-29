@@ -4,3 +4,5 @@
 addons:
   eraser:
     version: 1.4.2
+  kwok:
+    version: "0.3.0"
