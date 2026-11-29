@@ -291,7 +291,7 @@ addons:
   semaphore:
     version: 16.1.2
   signoz:
-    version: 0.148.0
+    version: 0.151.0
   skupper:
     version: 2.2.4
   sloth:
