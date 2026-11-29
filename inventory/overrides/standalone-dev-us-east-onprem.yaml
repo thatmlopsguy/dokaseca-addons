@@ -23,6 +23,8 @@ environment: dev
 cloud: onprem
 region: us-east
 addons:
+  eraser:
+    version: 1.4.1
   airflow:
     version: 1.22.0
   alertmanager:
