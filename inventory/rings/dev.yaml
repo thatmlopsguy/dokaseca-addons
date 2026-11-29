@@ -277,7 +277,7 @@ addons:
   rbac-manager:
     version: 2.0.0
   reflector:
-    version: 10.0.70
+    version: 10.0.81
   reloader:
     version: 2.2.21
   report-portal:
