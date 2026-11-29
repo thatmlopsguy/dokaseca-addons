@@ -321,7 +321,7 @@ addons:
   trivy:
     version: 0.38.1
   trust-manager:
-    version: 0.26.0
+    version: v0.26.0
   uptrace:
     version: 2.0.2
   vcluster:
