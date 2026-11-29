@@ -36,8 +36,8 @@ topology: full
 tiers:
   dev:
     color: green
-    autoPromote: true
-    openPR: false
+    autoPromote: false # Whether to automatically promote to the next tier after a successful promotion in this tier
+    openPR: true
   stg:
     color: yellow
     autoPromote: false
