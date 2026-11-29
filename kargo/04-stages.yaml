@@ -1,0 +1,187 @@
+# Pipeline: dev-fleet → stg-fleet → prod-{us,apac,eu}-fleet (parallel fan-out from stg-fleet).
+# Each stage bumps addons.eraser.version in inventory/<cluster>.yaml for every cluster it lists,
+# in a single PR. To add a cluster to a stage, add another addon-version-update step (with a
+# unique `as`) and append it to the publish `clusters` var.
+---
+# Stage 1: dev
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: dev-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: green
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        direct: true
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-spoke-dev
+          vars:
+            - name: cluster
+              value: spoke-dev
+        - task:
+            name: addon-version-update
+          as: update-standalone-dev-local
+          vars:
+            - name: cluster
+              value: standalone-dev-local
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: clusters
+              value: spoke-dev, standalone-dev-local
+---
+# Stage 2: stg
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: stg-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: yellow
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        stages:
+          - dev-fleet
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-spoke-stg
+          vars:
+            - name: cluster
+              value: spoke-stg
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: clusters
+              value: spoke-stg
+---
+# Stage 3: prod, fanned out per region from stg
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: prod-us-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: red
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        stages:
+          - stg-fleet
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-spoke-prod-us
+          vars:
+            - name: cluster
+              value: spoke-prod-us
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: clusters
+              value: spoke-prod-us
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: prod-apac-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: red
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        stages:
+          - stg-fleet
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-spoke-prod-apac
+          vars:
+            - name: cluster
+              value: spoke-prod-apac
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: clusters
+              value: spoke-prod-apac
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: prod-eu-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: red
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        stages:
+          - stg-fleet
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-spoke-prod-eu
+          vars:
+            - name: cluster
+              value: spoke-prod-eu
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: clusters
+              value: spoke-prod-eu

@@ -1,5 +1,5 @@
 ---
-# Addon versions for the Argo CD cluster named `spoke-prod`. One file per cluster: inventory/<cluster_name>.yaml
+# Addon versions for the Argo CD cluster named `spoke-prod-us`. One file per cluster: inventory/<cluster_name>.yaml
 #
 # Convention:
 #   - One key per addon under `addons`, named like the ApplicationSet without the `addons-` prefix
