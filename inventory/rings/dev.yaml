@@ -329,7 +329,7 @@ addons:
   vector:
     version: 0.61.0
   velero:
-    version: 12.2.2
+    version: 12.2.5
   velero-ui:
     version: 0.14.0
   victoria-logs:
