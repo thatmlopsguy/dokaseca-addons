@@ -129,7 +129,7 @@ addons:
   karpor:
     version: 0.7.8
   keda:
-    version: 2.21.0
+    version: 2.21.1
   keda-addons-http:
     version: 0.16.0
   keda-kaito-scaler:
