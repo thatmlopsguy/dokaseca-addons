@@ -303,7 +303,7 @@ addons:
   spegel:
     version: 0.8.2
   strimzi:
-    version: 1.3.0
+    version: 1.3.1
   superset:
     version: 0.22.8
   tempo:
