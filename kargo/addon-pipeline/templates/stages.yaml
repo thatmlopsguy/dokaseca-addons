@@ -57,6 +57,8 @@ spec:
           vars:
             - name: rings
               value: {{ join ", " $stage.rings | quote }}
+            - name: previousVersion
+              value: {{ include "addon-pipeline.previousVersionExpr" $stage.rings | quote }}
   {{- if $.Values.verification.enabled }}
   verification:
     analysisTemplates:
