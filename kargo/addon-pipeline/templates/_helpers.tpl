@@ -15,6 +15,22 @@
 {{- end -}}
 {{- end -}}
 
+{{/*
+Kargo expression for the version(s) the given rings pinned before the promotion, read from the
+compose-output of each write-<ring> task step. Distinct versions are joined, e.g. "1.2.0, 1.3.0".
+*/}}
+{{- define "addon-pipeline.previousVersionExpr" -}}
+{{- $refs := list -}}
+{{- range . -}}
+{{- $refs = append $refs (printf "outputs['write-%s'].previousVersion" .) -}}
+{{- end -}}
+{{- if eq (len $refs) 1 -}}
+{{- printf "${{ %s }}" (first $refs) -}}
+{{- else -}}
+{{- printf "${{ join(uniq([%s]), ', ') }}" (join ", " $refs) -}}
+{{- end -}}
+{{- end -}}
+
 {{- define "addon-pipeline.validate" -}}
 {{- if not (regexMatch "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$" .Values.addon) -}}
 {{- fail (printf "addon must be a DNS label, got %q" .Values.addon) -}}
