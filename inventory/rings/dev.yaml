@@ -343,7 +343,7 @@ addons:
   volcano:
     version: 1.14.1
   weaviate:
-    version: 17.8.3
+    version: 17.9.0
   yunikorn:
     version: 1.8.0
   zipkin:
