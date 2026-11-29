@@ -63,7 +63,7 @@ addons:
   dapr-dashboard:
     version: 0.15.0
   datahub:
-    version: 0.6.21
+    version: 0.11.0
   dependency-track:
     version: 2.9.0
   devlake:
