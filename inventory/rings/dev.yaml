@@ -57,7 +57,7 @@ addons:
   crossplane:
     version: 2.5.0
   dagster:
-    version: 1.13.28
+    version: 1.13.31
   dapr:
     version: 1.19.2
   dapr-dashboard:
