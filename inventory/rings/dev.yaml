@@ -111,7 +111,7 @@ addons:
   ingress-nginx:
     version: 4.15.1
   inspektor-gadget:
-    version: 0.50.1
+    version: 0.58.0
   istio:
     version: 1.30.7
   jaeger:
