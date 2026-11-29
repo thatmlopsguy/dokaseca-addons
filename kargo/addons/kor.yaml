@@ -3,6 +3,6 @@
 addon: kor
 category: utilities
 chart:
-  repoURL: https://github.com/yonahd/kor/charts
+  repoURL: https://yonahd.github.io/kor
   name: kor
   semverConstraint: "<1.0.0"
