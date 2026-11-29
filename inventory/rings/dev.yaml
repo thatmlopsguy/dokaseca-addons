@@ -75,7 +75,7 @@ addons:
   eraser:
     version: 1.4.2
   external-secrets:
-    version: 2.14.0
+    version: 2.15.0
   fake-gpu-operator:
     version: 0.0.74
   falco:
