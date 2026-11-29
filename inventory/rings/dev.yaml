@@ -293,7 +293,7 @@ addons:
   signoz:
     version: 0.148.0
   skupper:
-    version: 2.2.4
+    version: 2.3.0
   sloth:
     version: 0.16.0
   slurm-operator:
