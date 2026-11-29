@@ -4,4 +4,4 @@
 # use inventory/overrides/<cluster>.yaml. See docs/adr/0001-ring-based-addon-promotion.md.
 addons:
   eraser:
-    version: 1.4.2
+    version: 1.5.0-beta.1
