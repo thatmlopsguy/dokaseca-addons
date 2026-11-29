@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the skupper addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: skupper
+category: networking
 chart:
   repoURL: oci://quay.io/skupper/helm/skupper
   semverConstraint: "^2.0.0"

@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the victoria-logs addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: victoria-logs
+category: observability
 chart:
   repoURL: https://victoriametrics.github.io/helm-charts
   name: victoria-logs-single

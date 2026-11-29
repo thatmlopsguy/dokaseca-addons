@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the trivy addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: trivy
+category: security
 chart:
   repoURL: https://aquasecurity.github.io/helm-charts
   name: trivy-operator

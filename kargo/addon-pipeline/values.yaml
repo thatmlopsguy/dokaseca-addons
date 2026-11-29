@@ -5,6 +5,10 @@
 # Kargo Project (<addon>-cluster-addon) and the per-ring version files (inventory/rings/<ring>/<addon>.yaml).
 addon: ""
 
+# Required. Addon category, i.e. the folder under argocd/appsets/<group>/ holding the addon's
+# ApplicationSet (e.g. databases for weaviate). Added as a label to the promotion PRs.
+category: ""
+
 chart:
   # Required. Classic repository (https://...) together with `name`, or the full OCI chart
   # reference (oci://registry/path/<chart>) without `name`.

@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the nats addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: nats
+category: messaging
 chart:
   repoURL: https://nats-io.github.io/k8s/helm/charts
   name: nats

@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the atlantis addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: atlantis
+category: infrastructure
 chart:
   repoURL: https://runatlantis.github.io/helm-charts
   name: atlantis

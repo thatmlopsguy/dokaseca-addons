@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the envoy addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: envoy
+category: networking
 chart:
   repoURL: oci://docker.io/envoyproxy/envoy
   semverConstraint: "^1.0.0"

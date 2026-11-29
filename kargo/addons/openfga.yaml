@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the openfga addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: openfga
+category: rbac
 chart:
   repoURL: oci://ghcr.io/openfga/helm-charts/openfga
   semverConstraint: "<1.0.0"

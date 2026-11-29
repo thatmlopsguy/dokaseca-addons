@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the reflector addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: reflector
+category: utilities
 chart:
   repoURL: https://emberstack.github.io/helm-charts
   name: reflector

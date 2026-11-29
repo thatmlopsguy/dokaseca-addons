@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the kyverno-policies addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: kyverno-policies
+category: compliance
 chart:
   repoURL: https://kyverno.github.io/kyverno
   name: kyverno-policies

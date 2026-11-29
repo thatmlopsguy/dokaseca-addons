@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the vcluster addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: vcluster
+category: cluster
 chart:
   repoURL: https://charts.loft.sh
   name: vcluster

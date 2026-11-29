@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the kro addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: kro
+category: platform-engineering
 chart:
   repoURL: oci://registry.k8s.io/kro/charts/kro
   semverConstraint: "<1.0.0"

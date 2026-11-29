@@ -19,6 +19,9 @@
 {{- if not (regexMatch "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$" .Values.addon) -}}
 {{- fail (printf "addon must be a DNS label, got %q" .Values.addon) -}}
 {{- end -}}
+{{- if not (regexMatch "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$" (toString .Values.category)) -}}
+{{- fail (printf "category is required and must be a DNS label (folder under argocd/appsets/<group>/), got %q" (toString .Values.category)) -}}
+{{- end -}}
 {{- $repo := .Values.chart.repoURL -}}
 {{- if hasPrefix "oci://" $repo -}}
 {{- if .Values.chart.name -}}

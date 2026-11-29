@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the kubeai addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: kubeai
+category: machine-learning
 chart:
   repoURL: https://www.kubeai.org
   name: kubeai

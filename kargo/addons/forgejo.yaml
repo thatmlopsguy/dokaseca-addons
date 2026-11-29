@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the forgejo addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: forgejo
+category: git-forge
 chart:
   repoURL: oci://code.forgejo.org/forgejo-helm/forgejo
   semverConstraint: "^17.0.0"

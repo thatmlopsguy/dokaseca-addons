@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the goldilocks addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: goldilocks
+category: cost
 chart:
   repoURL: https://charts.fairwinds.com/stable
   name: goldilocks

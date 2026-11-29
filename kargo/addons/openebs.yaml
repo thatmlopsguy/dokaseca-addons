@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the openebs addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: openebs
+category: storage
 chart:
   repoURL: https://openebs.github.io/openebs
   name: openebs

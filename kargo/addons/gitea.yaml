@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the gitea addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: gitea
+category: git-forge
 chart:
   repoURL: oci://docker.gitea.com/charts/gitea
   semverConstraint: "^12.0.0"

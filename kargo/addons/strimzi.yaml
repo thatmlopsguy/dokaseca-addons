@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the strimzi addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: strimzi
+category: messaging
 chart:
   repoURL: oci://quay.io/strimzi-helm/strimzi-kafka-operator
   semverConstraint: "^1.0.0"

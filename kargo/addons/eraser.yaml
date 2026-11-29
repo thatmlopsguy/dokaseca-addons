@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the eraser addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: eraser
+category: utilities
 chart:
   repoURL: https://eraser-dev.github.io/eraser/charts
   name: eraser

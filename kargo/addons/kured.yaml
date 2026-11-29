@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the kured addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: kured
+category: utilities
 chart:
   repoURL: https://kubereboot.github.io/charts
   name: kured

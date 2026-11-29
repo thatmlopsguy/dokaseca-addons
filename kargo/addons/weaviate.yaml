@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the weaviate addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: weaviate
+category: databases
 chart:
   repoURL: https://weaviate.github.io/weaviate-helm
   name: weaviate

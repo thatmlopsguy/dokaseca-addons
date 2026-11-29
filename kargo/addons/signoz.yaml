@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the signoz addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: signoz
+category: observability
 chart:
   repoURL: https://charts.signoz.io
   name: signoz

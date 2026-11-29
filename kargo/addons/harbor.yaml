@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the harbor addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: harbor
+category: artifacts
 chart:
   repoURL: https://helm.goharbor.io
   name: harbor

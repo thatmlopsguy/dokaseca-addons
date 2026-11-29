@@ -77,6 +77,8 @@ spec:
     - name: gitBranch
       value: main
     - name: addon
+    # Addon category (e.g. databases), added as a PR label
+    - name: category
     - name: version
     # Human-readable list of the rings updated, used in the commit message and PR title
     - name: rings
@@ -114,7 +116,7 @@ spec:
         sourceBranch: ${{ task.outputs['push-branch'].branch }}
         targetBranch: ${{ vars.gitBranch }}
         title: "kargo: promote ${{ vars.addon }} addon to ${{ vars.version }} (ring ${{ vars.rings }})"
-        labels: ["kargo", "addon-promotion", "${{ vars.addon }}", "${{ ctx.stage }}"]
+        labels: ["kargo", "addon-promotion", "${{ vars.addon }}", "${{ vars.category }}", "${{ ctx.stage }}"]
 
     - uses: git-wait-for-pr
       as: wait-for-pr

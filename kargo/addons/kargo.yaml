@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the kargo addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: kargo
+category: gitops
 chart:
   repoURL: oci://ghcr.io/akuity/kargo-charts/kargo
   semverConstraint: "^1.0.0"

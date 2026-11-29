@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the spegel addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: spegel
+category: utilities
 chart:
   repoURL: oci://ghcr.io/spegel-org/helm-charts/spegel
   semverConstraint: "<1.0.0"
