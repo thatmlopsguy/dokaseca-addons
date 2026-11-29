@@ -3,5 +3,347 @@
 # Written by Kargo stage `dev-fleet` (kargo/04-stages.yaml); do not pin individual clusters here,
 # use inventory/overrides/<cluster>.yaml. See docs/adr/0001-ring-based-addon-promotion.md.
 addons:
-  eraser:
-    version: 1.4.2
+  airflow:
+    version: 1.22.0
+  alertmanager:
+    version: 2.1.4
+  alloy:
+    version: 1.15.0
+  altinity-clickhouse-operator:
+    version: 0.27.4
+  argo-cd:
+    version: 10.11.6
+  argo-cd-image-updater:
+    version: 1.4.0
+  argo-events:
+    version: 2.4.27
+  argo-rollouts:
+    version: 2.43.8
+  argo-workflows:
+    version: 2.0.15
+  argocd-rbac-operator:
+    version: 0.4.5
+  arize-phoenix:
+    version: 7.0.6
+  atlantis:
+    version: 6.2.0
+  atlas-operator:
+    version: 0.8.4
+  azure-service-operator:
+    version: 2.12.0
+  backstage:
+    version: 0.3.1
+  ballast:
+    version: 0.6.0
+  capi-operator:
+    version: 0.30.0
+  capsule:
+    version: 0.12.4
+  cert-manager:
+    version: 1.21.3
+  chaos-mesh:
+    version: 2.8.7
+  chartmuseum:
+    version: 3.10.4
+  cilium:
+    version: 1.20.4
+  clickhouse-operator:
+    version: 0.0.8
+  cloudnative-pg:
+    version: 0.29.1
+  connaisseur:
+    version: 2.13.1
+  cost-intelligence-argocd:
+    version: 0.2.0
+  crossplane:
+    version: 2.3.0
+  dagster:
+    version: 1.13.28
+  dapr:
+    version: 1.19.1
+  dapr-dashboard:
+    version: 0.15.0
+  datahub:
+    version: 0.6.21
+  dependency-track:
+    version: 2.9.0
+  devlake:
+    version: 1.0.3
+  envoy:
+    version: 1.9.3
+  envoy-ai-gateway:
+    version: v0.5.0
+  external-secrets:
+    version: 2.14.0
+  fake-gpu-operator:
+    version: 0.0.74
+  falco:
+    version: 9.2.2
+  falcosidekick:
+    version: 0.14.1
+  flink-operator:
+    version: 1.13.0
+  fluentbit:
+    version: 0.58.3
+  forgejo:
+    version: 17.3.3
+  gateway-api:
+    version: v1.4.0
+  gateways:
+    version: 0.1.3
+  gitea:
+    version: 12.7.0
+  gitops-promoter:
+    version: 0.28.0
+  goldilocks:
+    version: 11.2.0
+  grafana:
+    version: 11.3.6
+  grafana-operator:
+    version: 5.25.0
+  harbor:
+    version: 1.19.4
+  headlamp:
+    version: 0.46.0
+  helm-dashboard:
+    version: 2.1.3
+  ingress-nginx:
+    version: 4.15.1
+  inspektor-gadget:
+    version: 0.50.1
+  istio:
+    version: 1.30.7
+  jaeger:
+    version: 4.16.1
+  k6-operator:
+    version: 4.7.0
+  k8s-monitoring:
+    version: 4.0.0
+  kafbat-ui:
+    version: 1.6.5
+  kai-scheduler:
+    version: v0.9.18
+  kargo:
+    version: 1.12.5
+  karpor:
+    version: 0.7.8
+  keda:
+    version: 2.21.0
+  keda-addons-http:
+    version: 0.16.0
+  keda-kaito-scaler:
+    version: 0.7.3
+  kepler:
+    version: 0.6.2
+  keptn:
+    version: 0.11.0
+  kgateway:
+    version: 2.4.7
+  kiali-operator:
+    version: 2.34.0
+  kokumi:
+    version: v0.14.0
+  komoplane:
+    version: 0.1.8
+  kor:
+    version: 0.2.14
+  koreo:
+    version: 0.1.3
+  kro:
+    version: 0.9.4
+  kro-rgds:
+    version: 0.1.0
+  kube-green:
+    version: 0.7.1
+  kube-prometheus-stack:
+    version: 92.16.2
+  kube-state-metrics:
+    version: 8.8.0
+  kube-vip:
+    version: 0.11.2
+  kubeai:
+    version: 0.23.2
+  kubearmor:
+    version: 1.7.6
+  kubeflow-trainer:
+    version: 2.2.0
+  kuberay-operator:
+    version: 1.7.1
+  kubernetes-replicator:
+    version: 2.12.3
+  kubescape:
+    version: 1.26.4
+  kueue:
+    version: 0.17.0
+  kuik:
+    version: 2.2.1
+  kured:
+    version: 6.1.0
+  kwok:
+    version: 0.2.0
+  kyverno:
+    version: 3.9.2
+  kyverno-policies:
+    version: 3.9.2
+  kyverno-policy-reporter:
+    version: 3.11.2
+  langfuse:
+    version: 2.2.0
+  langtrace:
+    version: 1.1.2
+  litellm:
+    version: 1.106.6
+  litellm-operator:
+    version: 1.1.2
+  litmus:
+    version: 3.30.0
+  llm-d:
+    version: 1.0.23
+  llmkube:
+    version: 0.7.7
+  logging-operator:
+    version: 5.1.1
+  loki:
+    version: 7.5.0
+  longhorn:
+    version: 1.13.0
+  lws:
+    version: 0.8.0
+  mariadb-operator:
+    version: 26.3.0
+  metallb:
+    version: 0.16.1
+  metrics-server:
+    version: 3.13.0
+  minio-operator:
+    version: 7.0.0
+  mlflow:
+    version: 1.11.7
+  nats:
+    version: 2.15.2
+  ngrok:
+    version: 0.24.2
+  nvidia-device-plugin:
+    version: 0.18.0
+  nvidia-gpu-operator:
+    version: 25.10.1
+  oauth2-proxy:
+    version: 10.4.2
+  ollama:
+    version: 1.54.0
+  oneuptime:
+    version: 10.0.39
+  oneuptime-agent:
+    version: 10.0.39
+  open-dora:
+    version: 0.4.0
+  open-feature:
+    version: 0.9.4
+  opencost:
+    version: 2.5.33
+  openebs:
+    version: 4.6.2
+  openfga:
+    version: 0.3.19
+  openobserve:
+    version: 0.20.1
+  opensearch:
+    version: 3.9.0
+  opensearch-dashboards:
+    version: 3.9.0
+  otel-operator:
+    version: 0.128.0
+  paralus:
+    version: 0.3.1
+  parca:
+    version: v0.25.0
+  perses:
+    version: 0.24.0
+  polaris:
+    version: 6.0.1
+  policy-controller:
+    version: 0.10.8
+  prometheus-adapter:
+    version: 5.3.0
+  prometheus-node-exporter:
+    version: 4.60.1
+  pyroscope:
+    version: 2.4.2
+  rabbitmq-operator:
+    version: 4.4.34
+  radar:
+    version: 1.19.0
+  rbac-manager:
+    version: 2.0.0
+  reflector:
+    version: 10.0.70
+  reloader:
+    version: 2.2.19
+  report-portal:
+    version: 26.10.26
+  rook-ceph-operator:
+    version: 1.21.1
+  rustfs:
+    version: 0.0.92
+  secrets-store-csi-driver:
+    version: 1.6.0
+  semaphore:
+    version: 16.1.2
+  signoz:
+    version: 0.148.0
+  skupper:
+    version: 2.2.4
+  sloth:
+    version: 0.16.0
+  slurm-operator:
+    version: v1.0.2
+  spark-operator:
+    version: 2.5.0
+  spegel:
+    version: 0.6.0
+  strimzi:
+    version: 1.3.0
+  superset:
+    version: 0.22.8
+  tempo:
+    version: 1.24.4
+  temporal:
+    version: 1.7.0
+  tetragon:
+    version: 1.8.0
+  tracee:
+    version: 0.24.1
+  traefik:
+    version: 42.2.0
+  trino:
+    version: 1.45.0
+  trivy:
+    version: 0.38.1
+  trust-manager:
+    version: 0.26.0
+  uptrace:
+    version: 2.0.2
+  vcluster:
+    version: 0.37.6
+  vector:
+    version: 0.61.0
+  velero:
+    version: 12.2.2
+  velero-ui:
+    version: 0.14.0
+  victoria-logs:
+    version: 0.13.10
+  victoria-metrics-k8s-stack:
+    version: 0.97.0
+  victoria-traces:
+    version: 0.1.12
+  vllm-stack:
+    version: 0.1.13
+  volcano:
+    version: 1.14.1
+  weaviate:
+    version: 17.8.3
+  yunikorn:
+    version: 1.8.0
+  zipkin:
+    version: 0.4.0
