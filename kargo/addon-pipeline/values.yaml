@@ -32,11 +32,15 @@ fleet:
 # compact: one Stage per tier, each updating all of the tier's rings: dev → stg → prod-canary → prod
 topology: full
 
-# Promotion policy per tier. openPR: false pushes straight to git.branch.
+# Promotion policy per tier.
+#   autoPromote: the tier's Stages promote new Freight on their own (ProjectConfig promotionPolicies).
+#                With false nothing happens until someone promotes by hand, so no commit or PR is made.
+#   openPR:      true pushes a branch, opens a PR against git.branch and waits for it to merge;
+#                false pushes straight to git.branch.
 tiers:
   dev:
     color: green
-    autoPromote: false # Whether to automatically promote to the next tier after a successful promotion in this tier
+    autoPromote: true
     openPR: true
   stg:
     color: yellow
