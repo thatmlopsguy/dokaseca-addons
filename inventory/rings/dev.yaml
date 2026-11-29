@@ -299,7 +299,7 @@ addons:
   slurm-operator:
     version: 1.3.0
   spark-operator:
-    version: 2.5.0
+    version: 2.6.0
   spegel:
     version: 0.6.0
   strimzi:
