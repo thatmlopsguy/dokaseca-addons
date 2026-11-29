@@ -327,7 +327,7 @@ addons:
   vcluster:
     version: 0.38.0
   vector:
-    version: 0.61.0
+    version: 0.62.1
   velero:
     version: 12.2.5
   velero-ui:
