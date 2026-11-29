@@ -1,0 +1,6 @@
+---
+# Kargo pipeline for the llm-d addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: llm-d
+chart:
+  repoURL: oci://ghcr.io/llm-d/llm-d-deployer/llm-d
+  semverConstraint: "^1.0.0"

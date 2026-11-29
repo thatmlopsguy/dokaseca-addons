@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the longhorn addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: longhorn
+chart:
+  repoURL: https://charts.longhorn.io
+  name: longhorn
+  semverConstraint: "^1.0.0"

@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the yunikorn addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: yunikorn
+chart:
+  repoURL: https://apache.github.io/yunikorn-release
+  name: yunikorn
+  semverConstraint: "^1.0.0"

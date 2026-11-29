@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the tempo addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: tempo
+chart:
+  repoURL: https://grafana.github.io/helm-charts
+  name: tempo
+  semverConstraint: "^1.0.0"

@@ -1,0 +1,6 @@
+---
+# Kargo pipeline for the litellm addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: litellm
+chart:
+  repoURL: oci://ghcr.io/berriai/litellm-helm/litellm
+  semverConstraint: "^1.0.0"

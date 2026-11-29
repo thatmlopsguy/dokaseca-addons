@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the open-feature addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: open-feature
+chart:
+  repoURL: https://open-feature.github.io/open-feature-operator
+  name: open-feature-operator
+  semverConstraint: "<1.0.0"

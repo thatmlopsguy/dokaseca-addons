@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the argo-workflows addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: argo-workflows
+chart:
+  repoURL: https://argoproj.github.io/argo-helm
+  name: argo-workflows
+  semverConstraint: "^2.0.0"

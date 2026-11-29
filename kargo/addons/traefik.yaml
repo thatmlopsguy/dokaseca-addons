@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the traefik addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: traefik
+chart:
+  repoURL: https://traefik.github.io/charts
+  name: traefik
+  semverConstraint: "^42.0.0"

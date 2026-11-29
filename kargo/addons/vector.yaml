@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the vector addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: vector
+chart:
+  repoURL: https://helm.vector.dev
+  name: vector
+  semverConstraint: "<1.0.0"

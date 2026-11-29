@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the alertmanager addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: alertmanager
+chart:
+  repoURL: https://prometheus-community.github.io/helm-charts
+  name: alertmanager
+  semverConstraint: "^2.0.0"

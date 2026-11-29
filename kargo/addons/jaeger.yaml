@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the jaeger addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: jaeger
+chart:
+  repoURL: https://jaegertracing.github.io/helm-charts
+  name: jaeger
+  semverConstraint: "^4.0.0"

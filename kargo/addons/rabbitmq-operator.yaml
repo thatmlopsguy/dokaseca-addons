@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the rabbitmq-operator addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: rabbitmq-operator
+chart:
+  repoURL: https://charts.bitnami.com/bitnami
+  name: rabbitmq-cluster-operator
+  semverConstraint: "^4.0.0"

@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the llmkube addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: llmkube
+chart:
+  repoURL: https://defilantech.github.io/LLMKube
+  name: llmkube
+  semverConstraint: "<1.0.0"

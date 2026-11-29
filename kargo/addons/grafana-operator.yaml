@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the grafana-operator addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: grafana-operator
+chart:
+  repoURL: https://github.com/grafana/grafana-operator
+  name: grafana-operator
+  semverConstraint: "^5.0.0"

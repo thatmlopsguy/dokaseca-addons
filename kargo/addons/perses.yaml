@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the perses addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: perses
+chart:
+  repoURL: https://perses.github.io/helm-charts
+  name: perses
+  semverConstraint: "<1.0.0"

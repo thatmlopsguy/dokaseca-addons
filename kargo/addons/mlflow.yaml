@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the mlflow addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: mlflow
+chart:
+  repoURL: https://community-charts.github.io/helm-charts
+  name: mlflow
+  semverConstraint: "^1.0.0"

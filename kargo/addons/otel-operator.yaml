@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the otel-operator addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: otel-operator
+chart:
+  repoURL: https://open-telemetry.github.io/opentelemetry-helm-charts
+  name: opentelemetry-operator
+  semverConstraint: "<1.0.0"

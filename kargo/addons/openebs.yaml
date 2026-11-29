@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the openebs addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: openebs
+chart:
+  repoURL: https://openebs.github.io/openebs
+  name: openebs
+  semverConstraint: "^4.0.0"

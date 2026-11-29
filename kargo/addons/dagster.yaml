@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the dagster addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: dagster
+chart:
+  repoURL: https://dagster-io.github.io/helm
+  name: dagster
+  semverConstraint: "^1.0.0"

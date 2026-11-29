@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the tracee addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: tracee
+chart:
+  repoURL: https://aquasecurity.github.io/helm-charts
+  name: tracee
+  semverConstraint: "<1.0.0"

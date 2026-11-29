@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the falco addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: falco
+chart:
+  repoURL: https://falcosecurity.github.io/charts
+  name: falco
+  semverConstraint: "^9.0.0"

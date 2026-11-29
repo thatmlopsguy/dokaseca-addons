@@ -1,0 +1,6 @@
+---
+# Kargo pipeline for the litellm-operator addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: litellm-operator
+chart:
+  repoURL: oci://ghcr.io/bbdsoftware/charts/litellm-operator
+  semverConstraint: "^1.0.0"

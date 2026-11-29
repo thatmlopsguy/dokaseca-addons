@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the kured addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: kured
+chart:
+  repoURL: https://kubereboot.github.io/charts
+  name: kured
+  semverConstraint: "^6.0.0"

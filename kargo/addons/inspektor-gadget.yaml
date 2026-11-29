@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the inspektor-gadget addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: inspektor-gadget
+chart:
+  repoURL: https://inspektor-gadget.github.io/charts
+  name: gadget
+  semverConstraint: "<1.0.0"

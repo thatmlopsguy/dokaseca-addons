@@ -1,0 +1,6 @@
+---
+# Kargo pipeline for the kai-scheduler addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: kai-scheduler
+chart:
+  repoURL: oci://ghcr.io/kai-scheduler/kai-scheduler/kai-scheduler
+  semverConstraint: "<1.0.0"

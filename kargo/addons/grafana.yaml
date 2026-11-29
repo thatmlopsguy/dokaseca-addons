@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the grafana addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: grafana
+chart:
+  repoURL: https://grafana-community.github.io/helm-charts
+  name: grafana
+  semverConstraint: "^11.0.0"

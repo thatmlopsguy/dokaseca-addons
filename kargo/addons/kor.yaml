@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the kor addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: kor
+chart:
+  repoURL: https://github.com/yonahd/kor/charts
+  name: kor
+  semverConstraint: "<1.0.0"

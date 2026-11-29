@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the sloth addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: sloth
+chart:
+  repoURL: https://slok.github.io/sloth
+  name: sloth
+  semverConstraint: "<1.0.0"

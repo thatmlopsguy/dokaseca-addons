@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the langfuse addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: langfuse
+chart:
+  repoURL: https://langfuse.github.io/langfuse-k8s
+  name: langfuse
+  semverConstraint: "^2.0.0"
