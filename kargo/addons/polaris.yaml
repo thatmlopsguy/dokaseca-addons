@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the polaris addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: polaris
+category: compliance
 chart:
   repoURL: https://charts.fairwinds.com/stable
   name: polaris

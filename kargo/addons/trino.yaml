@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the trino addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: trino
+category: analytics
 chart:
   repoURL: https://trinodb.github.io/charts
   name: trino

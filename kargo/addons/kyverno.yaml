@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the kyverno addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: kyverno
+category: compliance
 chart:
   repoURL: https://kyverno.github.io/kyverno
   name: kyverno

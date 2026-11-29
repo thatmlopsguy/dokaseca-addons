@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the vllm-stack addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: vllm-stack
+category: machine-learning
 chart:
   repoURL: https://vllm-project.github.io/production-stack
   name: vllm-stack

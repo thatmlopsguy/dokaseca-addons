@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the langfuse addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: langfuse
+category: machine-learning
 chart:
   repoURL: https://langfuse.github.io/langfuse-k8s
   name: langfuse

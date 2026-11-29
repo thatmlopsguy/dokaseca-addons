@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the devlake addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: devlake
+category: dora
 chart:
   repoURL: https://apache.github.io/incubator-devlake-helm-chart
   name: devlake

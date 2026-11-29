@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the report-portal addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: report-portal
+category: testing
 chart:
   repoURL: https://reportportal.io/kubernetes
   name: report-portal

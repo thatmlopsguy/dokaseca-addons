@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the longhorn addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: longhorn
+category: storage
 chart:
   repoURL: https://charts.longhorn.io
   name: longhorn

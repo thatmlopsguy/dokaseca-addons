@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the argo-rollouts addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: argo-rollouts
+category: delivery
 chart:
   repoURL: https://argoproj.github.io/argo-helm
   name: argo-rollouts

@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the kueue addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: kueue
+category: schedulers
 chart:
   repoURL: oci://registry.k8s.io/kueue/charts/kueue
   semverConstraint: "<1.0.0"

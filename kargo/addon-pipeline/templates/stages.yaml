@@ -32,6 +32,8 @@ spec:
           value: {{ $.Values.git.branch | quote }}
         - name: addon
           value: {{ $.Values.addon | quote }}
+        - name: category
+          value: {{ $.Values.category | quote }}
         - name: version
           value: {{ $version | quote }}
         - name: openPR

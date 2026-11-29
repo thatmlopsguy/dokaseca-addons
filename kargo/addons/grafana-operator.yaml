@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the grafana-operator addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: grafana-operator
+category: observability
 chart:
   repoURL: https://github.com/grafana/grafana-operator
   name: grafana-operator

@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the sloth addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: sloth
+category: observability
 chart:
   repoURL: https://slok.github.io/sloth
   name: sloth

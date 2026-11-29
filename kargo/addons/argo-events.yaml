@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the argo-events addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: argo-events
+category: delivery
 chart:
   repoURL: https://argoproj.github.io/argo-helm
   name: argo-events

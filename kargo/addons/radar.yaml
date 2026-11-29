@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the radar addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: radar
+category: dashboard
 chart:
   repoURL: https://skyhook-io.github.io/helm-charts
   name: radar

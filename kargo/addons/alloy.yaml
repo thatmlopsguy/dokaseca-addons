@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the alloy addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: alloy
+category: observability
 chart:
   repoURL: https://grafana.github.io/helm-charts
   name: alloy

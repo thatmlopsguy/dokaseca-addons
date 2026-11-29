@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the kepler addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: kepler
+category: cost
 chart:
   repoURL: https://sustainable-computing-io.github.io/kepler-helm-chart
   name: kepler

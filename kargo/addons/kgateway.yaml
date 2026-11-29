@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the kgateway addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: kgateway
+category: networking
 chart:
   repoURL: oci://ghcr.io/kgateway-dev/charts/kgateway/kgateway
   semverConstraint: "^2.0.0"

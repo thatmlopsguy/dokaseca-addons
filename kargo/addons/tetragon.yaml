@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the tetragon addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: tetragon
+category: security
 chart:
   repoURL: https://helm.cilium.io
   name: tetragon

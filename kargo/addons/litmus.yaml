@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the litmus addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: litmus
+category: chaos-engineering
 chart:
   repoURL: https://litmuschaos.github.io/litmus-helm
   name: litmus

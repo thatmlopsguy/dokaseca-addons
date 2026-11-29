@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the karpor addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: karpor
+category: platform-engineering
 chart:
   repoURL: https://kusionstack.github.io/charts
   name: karpor

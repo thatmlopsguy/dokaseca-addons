@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the velero addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: velero
+category: disaster-recovery
 chart:
   repoURL: https://vmware-tanzu.github.io/helm-charts
   name: velero

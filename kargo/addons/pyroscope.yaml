@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the pyroscope addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: pyroscope
+category: observability
 chart:
   repoURL: https://grafana.github.io/helm-charts
   name: pyroscope

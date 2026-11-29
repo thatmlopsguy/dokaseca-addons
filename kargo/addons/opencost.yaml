@@ -1,6 +1,7 @@
 ---
 # Kargo pipeline for the opencost addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
 addon: opencost
+category: cost
 chart:
   repoURL: https://opencost.github.io/opencost-helm-chart
   name: opencost
