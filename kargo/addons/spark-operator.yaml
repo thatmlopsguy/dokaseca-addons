@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the spark-operator addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: spark-operator
+chart:
+  repoURL: https://kubeflow.github.io/spark-operator
+  name: spark-operator
+  semverConstraint: "^2.0.0"

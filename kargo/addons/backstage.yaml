@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the backstage addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: backstage
+chart:
+  repoURL: http://helm.platformers.community
+  name: backstage
+  semverConstraint: "<1.0.0"

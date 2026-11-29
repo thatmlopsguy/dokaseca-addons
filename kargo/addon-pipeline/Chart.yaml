@@ -1,0 +1,5 @@
+apiVersion: v2
+name: addon-pipeline
+description: Kargo Project, Warehouse and ring Stages promoting one cluster addon's Helm chart version
+type: application
+version: 0.1.0

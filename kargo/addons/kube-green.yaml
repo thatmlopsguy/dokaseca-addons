@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the kube-green addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: kube-green
+chart:
+  repoURL: https://kube-green.github.io/helm-charts
+  name: kube-green
+  semverConstraint: "<1.0.0"

@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the argo-rollouts addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: argo-rollouts
+chart:
+  repoURL: https://argoproj.github.io/argo-helm
+  name: argo-rollouts
+  semverConstraint: "^2.0.0"

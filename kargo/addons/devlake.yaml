@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the devlake addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: devlake
+chart:
+  repoURL: https://apache.github.io/incubator-devlake-helm-chart
+  name: devlake
+  semverConstraint: "^1.0.0"

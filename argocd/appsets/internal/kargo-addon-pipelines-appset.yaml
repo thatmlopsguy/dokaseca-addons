@@ -1,0 +1,54 @@
+---
+# One Kargo Project per kargo/addons/<addon>.yaml, rendered with the kargo/addon-pipeline chart.
+# Deployed only to the Kargo instance that promotes addon versions: a cluster labelled
+# enable_kargo_addon_pipelines: 'true'. Kargo writes versions back to the repository in the cluster's
+# addons_repo_url annotation, the same one the addon ApplicationSets read. See kargo/README.md.
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: kargo-addon-pipelines
+  namespace: argocd
+spec:
+  syncPolicy:
+    # Keep Kargo Projects (and their Freight history) if this ApplicationSet is deleted
+    preserveResourcesOnDeletion: true
+  generators:
+    - matrix:
+        generators:
+          - clusters:
+              selector:
+                matchLabels:
+                  enable_kargo: 'true'
+                  enable_kargo_addon_pipelines: 'true'
+          - git:
+              repoURL: '{{metadata.annotations.addons_repo_url}}'
+              revision: '{{metadata.annotations.addons_repo_revision}}'
+              files:
+                - path: 'kargo/addons/*.yaml'
+  template:
+    metadata:
+      name: kargo-{{name}}-{{addon}}
+      labels:
+        addon: '{{addon}}'
+    spec:
+      project: addons
+      sources:
+        - repoURL: '{{metadata.annotations.addons_repo_url}}'
+          targetRevision: '{{metadata.annotations.addons_repo_revision}}'
+          ref: values
+        - repoURL: '{{metadata.annotations.addons_repo_url}}'
+          targetRevision: '{{metadata.annotations.addons_repo_revision}}'
+          path: kargo/addon-pipeline
+          helm:
+            releaseName: '{{addon}}'
+            valueFiles:
+              - $values/kargo/addons/{{path.filename}}
+            parameters:
+              - name: git.repoURL
+                value: '{{metadata.annotations.addons_repo_url}}'
+      destination:
+        name: '{{name}}'
+        namespace: '{{addon}}-cluster-addon'
+      syncPolicy:
+        automated:
+          prune: true

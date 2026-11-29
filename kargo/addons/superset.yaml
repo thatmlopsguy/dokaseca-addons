@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the superset addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: superset
+chart:
+  repoURL: http://apache.github.io/superset
+  name: superset
+  semverConstraint: "<1.0.0"

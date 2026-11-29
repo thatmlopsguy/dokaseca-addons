@@ -1,0 +1,18 @@
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Warehouse
+metadata:
+  name: {{ include "addon-pipeline.warehouse" . }}
+  namespace: {{ include "addon-pipeline.project" . }}
+spec:
+  interval: {{ .Values.warehouse.interval }}
+  subscriptions:
+    - chart:
+        repoURL: {{ .Values.chart.repoURL | quote }}
+        {{- with .Values.chart.name }}
+        name: {{ . | quote }}
+        {{- end }}
+        {{- with .Values.chart.semverConstraint }}
+        semverConstraint: {{ . | quote }}
+        {{- end }}
+        discoveryLimit: {{ int .Values.chart.discoveryLimit }}

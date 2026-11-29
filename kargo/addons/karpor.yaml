@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the karpor addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: karpor
+chart:
+  repoURL: https://kusionstack.github.io/charts
+  name: karpor
+  semverConstraint: "<1.0.0"

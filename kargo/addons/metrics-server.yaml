@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the metrics-server addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: metrics-server
+chart:
+  repoURL: https://kubernetes-sigs.github.io/metrics-server
+  name: metrics-server
+  semverConstraint: "^3.0.0"

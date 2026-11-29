@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the kyverno addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: kyverno
+chart:
+  repoURL: https://kyverno.github.io/kyverno
+  name: kyverno
+  semverConstraint: "^3.0.0"

@@ -1,0 +1,42 @@
+{{- include "addon-pipeline.validate" . }}
+{{- $project := include "addon-pipeline.project" . }}
+{{- $stages := (include "addon-pipeline.stages" . | fromJson).stages }}
+---
+# Pre-created and labelled so Argo CD can sync the Project's namespaced resources in one pass
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ $project }}
+  labels:
+    kargo.akuity.io/project: "true"
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Project
+metadata:
+  name: {{ $project }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+    kargo.akuity.io/description: {{ printf "%s addon chart version promotion" .Values.addon | quote }}
+{{- $autoPromoted := list }}
+{{- range $stage := $stages }}
+{{- if (index $.Values.tiers $stage.tier).autoPromote }}
+{{- $autoPromoted = append $autoPromoted $stage.name }}
+{{- end }}
+{{- end }}
+{{- if $autoPromoted }}
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: ProjectConfig
+metadata:
+  name: {{ $project }}
+  namespace: {{ $project }}
+spec:
+  promotionPolicies:
+    {{- range $autoPromoted }}
+    - stageSelector:
+        name: {{ . }}-fleet
+      autoPromotionEnabled: true
+    {{- end }}
+{{- end }}

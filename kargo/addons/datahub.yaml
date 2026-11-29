@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the datahub addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: datahub
+chart:
+  repoURL: https://helm.datahubproject.io
+  name: datahub
+  semverConstraint: "<1.0.0"

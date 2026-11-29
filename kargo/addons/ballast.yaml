@@ -1,0 +1,6 @@
+---
+# Kargo pipeline for the ballast addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: ballast
+chart:
+  repoURL: oci://ghcr.io/tight-line/charts/ballast
+  semverConstraint: "<1.0.0"

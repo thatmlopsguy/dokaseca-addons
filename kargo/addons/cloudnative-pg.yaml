@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the cloudnative-pg addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: cloudnative-pg
+chart:
+  repoURL: https://cloudnative-pg.github.io/charts
+  name: cloudnative-pg
+  semverConstraint: "<1.0.0"

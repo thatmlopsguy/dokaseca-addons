@@ -8,7 +8,9 @@ spec:
   syncPolicy:
     preserveResourcesOnDeletion: false
   generators:
-    # Ring versions with optional per-cluster overrides
+    # Ring version (inventory/rings/<addon_ring>.yaml, written by Kargo) with an optional
+    # per-cluster override merged on top by cluster name (docs/adr/0001-ring-based-addon-promotion.md).
+    # Both children are matrices so each git generator can read the cluster's repo annotations.
     - merge:
         mergeKeys:
           - name
@@ -53,6 +55,7 @@ spec:
     metadata:
       name: addon-{{name}}-{{values.addonChart}}
       labels:
+        addon: 'kargo'
         addon_ring: '{{ metadata.labels.addon_ring }}'
     spec:
       project: addons

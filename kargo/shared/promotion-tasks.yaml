@@ -1,0 +1,122 @@
+# Promotion steps shared by every addon pipeline rendered from kargo/addon-pipeline.
+# A Stage runs: addon-repo-checkout → addon-ring-version-write (once per ring) → addon-repo-publish.
+# See docs/adr/0001-ring-based-addon-promotion.md.
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: ClusterPromotionTask
+metadata:
+  name: addon-repo-checkout
+spec:
+  vars:
+    - name: gitRepoURL
+    - name: gitBranch
+      value: main
+  steps:
+    - uses: git-clone
+      config:
+        repoURL: ${{ vars.gitRepoURL }}
+        checkout:
+          - branch: ${{ vars.gitBranch }}
+            path: ./out
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: ClusterPromotionTask
+metadata:
+  name: addon-ring-version-write
+spec:
+  vars:
+    # Key under `addons:` in inventory files, e.g. cert-manager
+    - name: addon
+    - name: version
+    # Clusters join a ring through the addon_ring label on their Argo CD cluster secret
+    - name: ring
+  steps:
+    # Every ring keeps all its addon versions in one file, inventory/rings/<ring>.yaml
+    - uses: yaml-parse
+      as: current
+      config:
+        path: ./out/inventory/rings/${{ vars.ring }}.yaml
+        outputs:
+          - name: pinned
+            fromExpression: addons['${{ vars.addon }}']?.version != nil
+
+    # Already pinned: rewrite just the version line
+    - uses: yaml-update
+      if: ${{ success() && task.outputs.current.pinned }}
+      config:
+        path: ./out/inventory/rings/${{ vars.ring }}.yaml
+        updates:
+          - key: addons.${{ vars.addon }}.version
+            value: ${{ quote(vars.version) }}
+
+    # First promotion of the addon to this ring: yaml-update cannot add keys, so merge them in
+    - uses: file-write
+      if: ${{ success() && !task.outputs.current.pinned }}
+      config:
+        path: ./fragments/${{ vars.ring }}-${{ vars.addon }}.yaml
+        overwrite: true
+        contents: |
+          addons:
+            ${{ vars.addon }}:
+              version: "${{ vars.version }}"
+    - uses: yaml-merge
+      if: ${{ success() && !task.outputs.current.pinned }}
+      config:
+        inFiles:
+          - ./out/inventory/rings/${{ vars.ring }}.yaml
+          - ./fragments/${{ vars.ring }}-${{ vars.addon }}.yaml
+        outFile: ./out/inventory/rings/${{ vars.ring }}.yaml
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: ClusterPromotionTask
+metadata:
+  name: addon-repo-publish
+spec:
+  vars:
+    - name: gitRepoURL
+    - name: gitBranch
+      value: main
+    - name: addon
+    - name: version
+    # Human-readable list of the rings updated, used in the commit message and PR title
+    - name: rings
+    # "true": push a branch, open a PR and wait for it to merge. Anything else: push to gitBranch.
+    - name: openPR
+      value: "true"
+  steps:
+    - uses: git-commit
+      as: commit
+      config:
+        path: ./out
+        message: "kargo: promote ${{ vars.addon }} addon to ${{ vars.version }} (ring ${{ vars.rings }})"
+
+    - uses: git-push
+      as: push-direct
+      if: ${{ success() && vars.openPR != 'true' }}
+      config:
+        path: ./out
+
+    - uses: git-push
+      as: push-branch
+      if: ${{ success() && vars.openPR == 'true' }}
+      config:
+        path: ./out
+        generateTargetBranch: true
+
+    - uses: git-open-pr
+      as: open-pr
+      if: ${{ success() && vars.openPR == 'true' }}
+      config:
+        repoURL: ${{ vars.gitRepoURL }}
+        provider: github
+        sourceBranch: ${{ task.outputs['push-branch'].branch }}
+        targetBranch: ${{ vars.gitBranch }}
+        title: "kargo: promote ${{ vars.addon }} addon to ${{ vars.version }} (ring ${{ vars.rings }})"
+        labels: ["kargo", "addon-promotion", "${{ vars.addon }}", "${{ ctx.stage }}"]
+
+    - uses: git-wait-for-pr
+      as: wait-for-pr
+      if: ${{ success() && vars.openPR == 'true' }}
+      config:
+        repoURL: ${{ vars.gitRepoURL }}
+        prNumber: ${{ task.outputs['open-pr'].pr.id }}

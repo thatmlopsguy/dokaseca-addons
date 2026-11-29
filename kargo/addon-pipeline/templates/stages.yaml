@@ -1,0 +1,73 @@
+{{- $project := include "addon-pipeline.project" . }}
+{{- $warehouse := include "addon-pipeline.warehouse" . }}
+{{- $version := include "addon-pipeline.versionExpr" . }}
+{{- range $stage := (include "addon-pipeline.stages" . | fromJson).stages }}
+{{- $tier := index $.Values.tiers $stage.tier | required (printf "tiers.%s is required" $stage.tier) }}
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: {{ $stage.name }}-fleet
+  namespace: {{ $project }}
+  annotations:
+    kargo.akuity.io/color: {{ $tier.color }}
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: {{ $warehouse }}
+      sources:
+        {{- if $stage.upstream }}
+        stages:
+          - {{ $stage.upstream }}-fleet
+        {{- else }}
+        direct: true
+        {{- end }}
+  promotionTemplate:
+    spec:
+      vars:
+        - name: gitRepoURL
+          value: {{ $.Values.git.repoURL | quote }}
+        - name: gitBranch
+          value: {{ $.Values.git.branch | quote }}
+        - name: addon
+          value: {{ $.Values.addon | quote }}
+        - name: version
+          value: {{ $version | quote }}
+        - name: openPR
+          value: {{ ternary "true" "false" (eq (toString $tier.openPR) "true") | quote }}
+      steps:
+        - task:
+            name: addon-repo-checkout
+            kind: ClusterPromotionTask
+        {{- range $ring := $stage.rings }}
+        - task:
+            name: addon-ring-version-write
+            kind: ClusterPromotionTask
+          as: write-{{ $ring }}
+          vars:
+            - name: ring
+              value: {{ $ring }}
+        {{- end }}
+        - task:
+            name: addon-repo-publish
+            kind: ClusterPromotionTask
+          vars:
+            - name: rings
+              value: {{ join ", " $stage.rings | quote }}
+  {{- if $.Values.verification.enabled }}
+  verification:
+    analysisTemplates:
+      - name: {{ $.Values.verification.template }}
+        kind: ClusterAnalysisTemplate
+    args:
+      - name: addon
+        value: {{ $.Values.addon | quote }}
+      - name: rings
+        value: {{ join "|" $stage.rings | quote }}
+      {{- range $name, $value := $.Values.verification.args }}
+      - name: {{ $name }}
+        value: {{ $value | quote }}
+      {{- end }}
+  {{- end }}
+{{- end }}

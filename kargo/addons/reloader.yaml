@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the reloader addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: reloader
+chart:
+  repoURL: https://stakater.github.io/stakater-charts
+  name: reloader
+  semverConstraint: "^2.0.0"

@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the chaos-mesh addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: chaos-mesh
+chart:
+  repoURL: https://charts.chaos-mesh.org
+  name: chaos-mesh
+  semverConstraint: "^2.0.0"

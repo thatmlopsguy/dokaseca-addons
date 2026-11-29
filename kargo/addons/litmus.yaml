@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the litmus addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: litmus
+chart:
+  repoURL: https://litmuschaos.github.io/litmus-helm
+  name: litmus
+  semverConstraint: "^3.0.0"

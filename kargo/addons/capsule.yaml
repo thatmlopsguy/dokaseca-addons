@@ -1,0 +1,6 @@
+---
+# Kargo pipeline for the capsule addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: capsule
+chart:
+  repoURL: oci://ghcr.io/projectcapsule/charts/capsule
+  semverConstraint: "<1.0.0"

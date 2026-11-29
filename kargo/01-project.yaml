@@ -1,6 +1,0 @@
-apiVersion: kargo.akuity.io/v1alpha1
-kind: Project
-metadata:
-  name: eraser-cluster-addon
-  annotations:
-    kargo.akuity.io/description: "Eraser addon chart version promotion project"

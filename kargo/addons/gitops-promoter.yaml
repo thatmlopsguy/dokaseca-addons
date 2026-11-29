@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the gitops-promoter addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: gitops-promoter
+chart:
+  repoURL: https://argoproj-labs.github.io/gitops-promoter-helm
+  name: gitops-promoter
+  semverConstraint: "<1.0.0"

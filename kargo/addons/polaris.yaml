@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the polaris addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: polaris
+chart:
+  repoURL: https://charts.fairwinds.com/stable
+  name: polaris
+  semverConstraint: "^6.0.0"

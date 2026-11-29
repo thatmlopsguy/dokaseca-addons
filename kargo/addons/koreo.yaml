@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the koreo addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: koreo
+chart:
+  repoURL: https://koreo.dev/helm
+  name: koreo
+  semverConstraint: "<1.0.0"

@@ -1,0 +1,70 @@
+{{- define "addon-pipeline.project" -}}
+{{- printf "%s-cluster-addon" .Values.addon -}}
+{{- end -}}
+
+{{- define "addon-pipeline.warehouse" -}}
+{{- printf "%s-charts" .Values.addon -}}
+{{- end -}}
+
+{{/* Kargo expression resolving the promoted chart version from the Freight. */}}
+{{- define "addon-pipeline.versionExpr" -}}
+{{- if .Values.chart.name -}}
+{{- printf "${{ quote(chartFrom('%s', '%s').Version) }}" .Values.chart.repoURL .Values.chart.name -}}
+{{- else -}}
+{{- printf "${{ quote(chartFrom('%s').Version) }}" .Values.chart.repoURL -}}
+{{- end -}}
+{{- end -}}
+
+{{- define "addon-pipeline.validate" -}}
+{{- if not (regexMatch "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$" .Values.addon) -}}
+{{- fail (printf "addon must be a DNS label, got %q" .Values.addon) -}}
+{{- end -}}
+{{- $repo := .Values.chart.repoURL -}}
+{{- if hasPrefix "oci://" $repo -}}
+{{- if .Values.chart.name -}}
+{{- fail "chart.name must be empty for OCI charts; put the chart in chart.repoURL" -}}
+{{- end -}}
+{{- else if regexMatch "^https?://" $repo -}}
+{{- if not .Values.chart.name -}}
+{{- fail "chart.name is required for http(s) chart repositories" -}}
+{{- end -}}
+{{- else -}}
+{{- fail (printf "chart.repoURL must start with https://, http:// or oci://, got %q" $repo) -}}
+{{- end -}}
+{{- end -}}
+
+{{/*
+Stage graph as JSON: {"stages": [{"name", "tier", "upstream", "rings"}]}.
+Upstream "" means the Stage takes Freight straight from the Warehouse.
+*/}}
+{{- define "addon-pipeline.stages" -}}
+{{- $stages := list (dict "name" "dev" "tier" "dev" "upstream" "" "rings" (list "dev")) -}}
+{{- $stg := list -}}
+{{- $canary := list -}}
+{{- $prod := list -}}
+{{- range $provider := .Values.fleet.providers -}}
+{{- $stgRing := printf "stg-%s" $provider -}}
+{{- $canaryRing := printf "prod-%s-canary" $provider -}}
+{{- $stg = append $stg $stgRing -}}
+{{- $canary = append $canary $canaryRing -}}
+{{- if eq $.Values.topology "full" -}}
+{{- $stages = append $stages (dict "name" $stgRing "tier" "stg" "upstream" "dev" "rings" (list $stgRing)) -}}
+{{- $stages = append $stages (dict "name" $canaryRing "tier" "canary" "upstream" $stgRing "rings" (list $canaryRing)) -}}
+{{- end -}}
+{{- range $region := $.Values.fleet.regions -}}
+{{- $ring := printf "prod-%s-%s" $provider $region -}}
+{{- $prod = append $prod $ring -}}
+{{- if eq $.Values.topology "full" -}}
+{{- $stages = append $stages (dict "name" $ring "tier" "prod" "upstream" $canaryRing "rings" (list $ring)) -}}
+{{- end -}}
+{{- end -}}
+{{- end -}}
+{{- if eq .Values.topology "compact" -}}
+{{- $stages = append $stages (dict "name" "stg" "tier" "stg" "upstream" "dev" "rings" $stg) -}}
+{{- $stages = append $stages (dict "name" "prod-canary" "tier" "canary" "upstream" "stg" "rings" $canary) -}}
+{{- $stages = append $stages (dict "name" "prod" "tier" "prod" "upstream" "prod-canary" "rings" $prod) -}}
+{{- else if ne .Values.topology "full" -}}
+{{- fail (printf "topology must be full or compact, got %q" .Values.topology) -}}
+{{- end -}}
+{{- toJson (dict "stages" $stages) -}}
+{{- end -}}

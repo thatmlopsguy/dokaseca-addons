@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the kwok addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: kwok
+chart:
+  repoURL: https://kwok.sigs.k8s.io/charts
+  name: kwok
+  semverConstraint: "<1.0.0"

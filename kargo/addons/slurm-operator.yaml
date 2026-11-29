@@ -1,0 +1,6 @@
+---
+# Kargo pipeline for the slurm-operator addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: slurm-operator
+chart:
+  repoURL: oci://ghcr.io/slinkyproject/charts/slurm-operator
+  semverConstraint: "^1.0.0"

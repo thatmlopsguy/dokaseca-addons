@@ -1,0 +1,59 @@
+# Kargo pipeline for one cluster addon (docs/adr/0001-ring-based-addon-promotion.md).
+# Rendered once per kargo/addons/<addon>.yaml, which overrides these defaults.
+
+# Required. Key under `addons:` in inventory files (addons.<addon>.version); also names the
+# Kargo Project (<addon>-cluster-addon) and the per-ring version files (inventory/rings/<ring>/<addon>.yaml).
+addon: ""
+
+chart:
+  # Required. Classic repository (https://...) together with `name`, or the full OCI chart
+  # reference (oci://registry/path/<chart>) without `name`.
+  repoURL: ""
+  name: ""
+  # Empty means any stable version; prefer pinning a major, e.g. "^1.0.0".
+  semverConstraint: ""
+  discoveryLimit: 20
+
+warehouse:
+  interval: 30m
+
+# Repository holding inventory/rings; ApplicationSets read versions from it.
+git:
+  repoURL: https://github.com/thatmlopsguy/dokaseca-addons.git
+  branch: main
+
+# Ring names, which must match the addon_ring label on Argo CD cluster secrets:
+#   dev, stg-<provider>, prod-<provider>-canary, prod-<provider>-<region>
+fleet:
+  providers: [onprem, azure, gcp, aws]
+  regions: [us-east, eu-west, apac]
+
+# full:    one Stage per ring: dev → stg-<provider> → prod-<provider>-canary → prod-<provider>-<region>
+# compact: one Stage per tier, each updating all of the tier's rings: dev → stg → prod-canary → prod
+topology: full
+
+# Promotion policy per tier. openPR: false pushes straight to git.branch.
+tiers:
+  dev:
+    color: green
+    autoPromote: true
+    openPR: false
+  stg:
+    color: yellow
+    autoPromote: false
+    openPR: false
+  canary:
+    color: orange
+    autoPromote: false
+    openPR: true
+  prod:
+    color: red
+    autoPromote: false
+    openPR: true
+
+# Ring health gate after each promotion. Needs kargo/shared/verification applied first.
+verification:
+  enabled: false
+  template: addon-ring-health
+  # Extra ClusterAnalysisTemplate args, e.g. {prometheusAddress: http://prometheus.monitoring.svc:9090}
+  args: {}

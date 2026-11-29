@@ -8,9 +8,8 @@ spec:
   syncPolicy:
     preserveResourcesOnDeletion: false
   generators:
-    # Ring-based versions (docs/adr/0001-ring-based-addon-promotion.md):
-    #   base:     clusters with the addon enabled × inventory/rings/<addon_ring label>.yaml
-    #   override: inventory/overrides/<cluster_name>.yaml, when it exists, merged on top by cluster name
+    # Ring version (inventory/rings/<addon_ring>.yaml, written by Kargo) with an optional
+    # per-cluster override merged on top by cluster name (docs/adr/0001-ring-based-addon-promotion.md).
     # Both children are matrices so each git generator can read the cluster's repo annotations.
     - merge:
         mergeKeys:
@@ -45,7 +44,7 @@ spec:
                     revision: '{{metadata.annotations.addons_repo_revision}}'
                     files:
                       - path: 'inventory/overrides/{{name}}.yaml'
-      # Skip clusters whose ring does not pin a version for this addon
+      # Skip clusters without a version after merging their ring and override
       selector:
         matchExpressions:
           - key: addons.eraser.version

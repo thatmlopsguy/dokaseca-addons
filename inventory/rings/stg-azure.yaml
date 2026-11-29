@@ -1,6 +1,6 @@
----
-# Eraser version for clusters with addon_ring: stg-azure.
-# Managed by Kargo stage stg-azure-fleet.
+# Addon versions for every cluster in ring `stg-azure` (Argo CD cluster secret label `addon_ring: stg-azure`).
+# Addons with a Kargo pipeline (kargo/addons/<addon>.yaml) are written by Kargo; do not pin individual
+# clusters here, use inventory/overrides/<cluster>.yaml. See docs/adr/0001-ring-based-addon-promotion.md.
 addons:
   eraser:
     version: 1.4.2

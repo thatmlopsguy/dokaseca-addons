@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the trino addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: trino
+chart:
+  repoURL: https://trinodb.github.io/charts
+  name: trino
+  semverConstraint: "^1.0.0"

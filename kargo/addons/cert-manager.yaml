@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the cert-manager addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: cert-manager
+chart:
+  repoURL: https://charts.jetstack.io
+  name: cert-manager
+  semverConstraint: "^1.0.0"

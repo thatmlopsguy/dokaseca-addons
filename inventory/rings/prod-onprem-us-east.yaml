@@ -1,6 +1,6 @@
----
-# Eraser version for clusters with addon_ring: prod-onprem-us.
-# Managed by Kargo stage prod-onprem-us-fleet.
+# Addon versions for every cluster in ring `prod-onprem-us-east` (Argo CD cluster secret label `addon_ring: prod-onprem-us-east`).
+# Addons with a Kargo pipeline (kargo/addons/<addon>.yaml) are written by Kargo; do not pin individual
+# clusters here, use inventory/overrides/<cluster>.yaml. See docs/adr/0001-ring-based-addon-promotion.md.
 addons:
   eraser:
     version: 1.4.1

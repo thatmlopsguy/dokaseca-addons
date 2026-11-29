@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the chartmuseum addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: chartmuseum
+chart:
+  repoURL: https://chartmuseum.github.io/charts
+  name: chartmuseum
+  semverConstraint: "^3.0.0"

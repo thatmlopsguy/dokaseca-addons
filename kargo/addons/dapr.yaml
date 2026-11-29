@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the dapr addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: dapr
+chart:
+  repoURL: https://dapr.github.io/helm-charts
+  name: dapr
+  semverConstraint: "^1.0.0"

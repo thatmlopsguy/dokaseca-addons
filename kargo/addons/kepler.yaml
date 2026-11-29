@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the kepler addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: kepler
+chart:
+  repoURL: https://sustainable-computing-io.github.io/kepler-helm-chart
+  name: kepler
+  semverConstraint: "<1.0.0"

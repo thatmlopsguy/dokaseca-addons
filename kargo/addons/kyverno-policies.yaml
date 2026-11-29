@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the kyverno-policies addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: kyverno-policies
+chart:
+  repoURL: https://kyverno.github.io/kyverno
+  name: kyverno-policies
+  semverConstraint: "^3.0.0"

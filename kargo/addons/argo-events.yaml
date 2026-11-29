@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the argo-events addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: argo-events
+chart:
+  repoURL: https://argoproj.github.io/argo-helm
+  name: argo-events
+  semverConstraint: "^2.0.0"

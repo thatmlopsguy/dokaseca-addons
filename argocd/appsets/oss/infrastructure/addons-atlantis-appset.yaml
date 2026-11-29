@@ -8,23 +8,43 @@ spec:
   syncPolicy:
     preserveResourcesOnDeletion: false
   generators:
-    # Clusters with the addon enabled, joined with their inventory/<cluster_name>.yaml
-    - matrix:
+    # Ring version (inventory/rings/<addon_ring>.yaml, written by Kargo) with an optional
+    # per-cluster override merged on top by cluster name (docs/adr/0001-ring-based-addon-promotion.md).
+    # Both children are matrices so each git generator can read the cluster's repo annotations.
+    - merge:
+        mergeKeys:
+          - name
         generators:
-          - clusters:
-              selector:
-                matchLabels:
-                  enable_atlantis: 'true'
-              values:
-                addonChart: atlantis
-                addonChartRepository: https://runatlantis.github.io/helm-charts
-                addonChartNamespace: atlantis
-          - git:
-              repoURL: '{{metadata.annotations.addons_repo_url}}'
-              revision: '{{metadata.annotations.addons_repo_revision}}'
-              files:
-                - path: 'inventory/{{name}}.yaml'
-      # Skip clusters whose inventory does not pin a version for this addon
+          - matrix:
+              generators:
+                - clusters:
+                    selector:
+                      matchLabels:
+                        enable_atlantis: 'true'
+                      matchExpressions:
+                        - key: addon_ring
+                          operator: Exists
+                    values:
+                      addonChart: atlantis
+                      addonChartRepository: https://runatlantis.github.io/helm-charts
+                      addonChartNamespace: atlantis
+                - git:
+                    repoURL: '{{metadata.annotations.addons_repo_url}}'
+                    revision: '{{metadata.annotations.addons_repo_revision}}'
+                    files:
+                      - path: 'inventory/rings/{{metadata.labels.addon_ring}}.yaml'
+          - matrix:
+              generators:
+                - clusters:
+                    selector:
+                      matchLabels:
+                        enable_atlantis: 'true'
+                - git:
+                    repoURL: '{{metadata.annotations.addons_repo_url}}'
+                    revision: '{{metadata.annotations.addons_repo_revision}}'
+                    files:
+                      - path: 'inventory/overrides/{{name}}.yaml'
+      # Skip clusters without a version after merging their ring and override
       selector:
         matchExpressions:
           - key: addons.atlantis.version
@@ -32,6 +52,9 @@ spec:
   template:
     metadata:
       name: addon-{{name}}-{{values.addonChart}}
+      labels:
+        addon: 'atlantis'
+        addon_ring: '{{ metadata.labels.addon_ring }}'
     spec:
       project: addons
       sources:

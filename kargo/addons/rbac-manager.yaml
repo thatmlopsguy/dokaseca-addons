@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the rbac-manager addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: rbac-manager
+chart:
+  repoURL: https://charts.fairwinds.com/stable
+  name: rbac-manager
+  semverConstraint: "^2.0.0"
