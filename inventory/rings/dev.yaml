@@ -5,7 +5,7 @@ addons:
   airflow:
     version: 1.22.0
   alertmanager:
-    version: 2.1.4
+    version: 2.5.2
   alloy:
     version: 1.15.0
   altinity-clickhouse-operator:
