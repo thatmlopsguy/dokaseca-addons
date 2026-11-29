@@ -339,7 +339,7 @@ addons:
   victoria-traces:
     version: 0.1.12
   vllm-stack:
-    version: 0.1.13
+    version: 0.1.14
   volcano:
     version: 1.14.1
   weaviate:
