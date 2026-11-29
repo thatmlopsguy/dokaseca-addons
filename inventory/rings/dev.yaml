@@ -273,7 +273,7 @@ addons:
   rabbitmq-operator:
     version: 4.4.34
   radar:
-    version: 1.19.0
+    version: 1.22.1
   rbac-manager:
     version: 2.0.0
   reflector:
