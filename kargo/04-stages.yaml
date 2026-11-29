@@ -1,7 +1,7 @@
-# Pipeline: dev-fleet → stg-fleet → prod-{us,apac,eu}-fleet (parallel fan-out from stg-fleet).
-# Each stage bumps addons.eraser.version in inventory/<cluster>.yaml for every cluster it lists,
-# in a single PR. To add a cluster to a stage, add another addon-version-update step (with a
-# unique `as`) and append it to the publish `clusters` var.
+# Ring-based pipeline:
+#   dev-fleet → stg-fleet → prod-canary-fleet → prod-us-fleet | prod-apac-fleet | prod-eu-fleet
+# Each stage bumps addons.eraser.version in inventory/rings/<ring>.yaml. Clusters join a ring through the
+# `addon_ring` label on their Argo CD cluster secret, so adding a cluster never requires a change here.
 ---
 # Stage 1: dev
 apiVersion: kargo.akuity.io/v1alpha1
@@ -28,21 +28,15 @@ spec:
             name: addon-repo-checkout
         - task:
             name: addon-version-update
-          as: update-spoke-dev
+          as: update-dev
           vars:
-            - name: cluster
-              value: spoke-dev
-        - task:
-            name: addon-version-update
-          as: update-standalone-dev-local
-          vars:
-            - name: cluster
-              value: standalone-dev-local
+            - name: ring
+              value: dev
         - task:
             name: addon-repo-publish
           vars:
-            - name: clusters
-              value: spoke-dev, standalone-dev-local
+            - name: rings
+              value: dev
 ---
 # Stage 2: stg
 apiVersion: kargo.akuity.io/v1alpha1
@@ -70,24 +64,24 @@ spec:
             name: addon-repo-checkout
         - task:
             name: addon-version-update
-          as: update-spoke-stg
+          as: update-stg
           vars:
-            - name: cluster
-              value: spoke-stg
+            - name: ring
+              value: stg
         - task:
             name: addon-repo-publish
           vars:
-            - name: clusters
-              value: spoke-stg
+            - name: rings
+              value: stg
 ---
-# Stage 3: prod, fanned out per region from stg
+# Stage 3: prod canary, gates every production region
 apiVersion: kargo.akuity.io/v1alpha1
 kind: Stage
 metadata:
-  name: prod-us-fleet
+  name: prod-canary-fleet
   namespace: eraser-cluster-addon
   annotations:
-    kargo.akuity.io/color: red
+    kargo.akuity.io/color: orange
 spec:
   requestedFreight:
     - origin:
@@ -106,15 +100,51 @@ spec:
             name: addon-repo-checkout
         - task:
             name: addon-version-update
-          as: update-spoke-prod-us
+          as: update-prod-canary
           vars:
-            - name: cluster
-              value: spoke-prod-us
+            - name: ring
+              value: prod-canary
         - task:
             name: addon-repo-publish
           vars:
-            - name: clusters
-              value: spoke-prod-us
+            - name: rings
+              value: prod-canary
+---
+# Stage 4: prod, fanned out per region from the canary
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: prod-us-fleet
+  namespace: eraser-cluster-addon
+  annotations:
+    kargo.akuity.io/color: red
+spec:
+  requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: eraser-charts
+      sources:
+        stages:
+          - prod-canary-fleet
+  promotionTemplate:
+    spec:
+      vars:
+        - name: openPR
+          value: "true"
+      steps:
+        - task:
+            name: addon-repo-checkout
+        - task:
+            name: addon-version-update
+          as: update-prod-us
+          vars:
+            - name: ring
+              value: prod-us
+        - task:
+            name: addon-repo-publish
+          vars:
+            - name: rings
+              value: prod-us
 ---
 apiVersion: kargo.akuity.io/v1alpha1
 kind: Stage
@@ -130,7 +160,7 @@ spec:
         name: eraser-charts
       sources:
         stages:
-          - stg-fleet
+          - prod-canary-fleet
   promotionTemplate:
     spec:
       vars:
@@ -141,15 +171,15 @@ spec:
             name: addon-repo-checkout
         - task:
             name: addon-version-update
-          as: update-spoke-prod-apac
+          as: update-prod-apac
           vars:
-            - name: cluster
-              value: spoke-prod-apac
+            - name: ring
+              value: prod-apac
         - task:
             name: addon-repo-publish
           vars:
-            - name: clusters
-              value: spoke-prod-apac
+            - name: rings
+              value: prod-apac
 ---
 apiVersion: kargo.akuity.io/v1alpha1
 kind: Stage
@@ -165,7 +195,7 @@ spec:
         name: eraser-charts
       sources:
         stages:
-          - stg-fleet
+          - prod-canary-fleet
   promotionTemplate:
     spec:
       vars:
@@ -176,12 +206,12 @@ spec:
             name: addon-repo-checkout
         - task:
             name: addon-version-update
-          as: update-spoke-prod-eu
+          as: update-prod-eu
           vars:
-            - name: cluster
-              value: spoke-prod-eu
+            - name: ring
+              value: prod-eu
         - task:
             name: addon-repo-publish
           vars:
-            - name: clusters
-              value: spoke-prod-eu
+            - name: rings
+              value: prod-eu

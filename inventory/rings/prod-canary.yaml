@@ -1,0 +1,7 @@
+---
+# Addon versions for every cluster in ring `prod-canary` (Argo CD cluster secret label `addon_ring: prod-canary`).
+# Written by Kargo stage `prod-canary-fleet` (kargo/04-stages.yaml); do not pin individual clusters here,
+# use inventory/overrides/<cluster>.yaml. See docs/adr/0001-ring-based-addon-promotion.md.
+addons:
+  eraser:
+    version: 1.4.2

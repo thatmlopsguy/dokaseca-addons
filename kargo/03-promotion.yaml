@@ -1,5 +1,5 @@
-# Reusable tasks composed by each Stage as: checkout → update (once per cluster) → publish.
-# A Stage can bump several clusters in one PR by referencing addon-version-update multiple times.
+# Reusable tasks composed by each Stage as: checkout → update (once per ring) → publish.
+# Rings are groups of clusters; a Stage usually updates one ring.
 ---
 apiVersion: kargo.akuity.io/v1alpha1
 kind: PromotionTask
@@ -27,23 +27,23 @@ metadata:
   namespace: eraser-cluster-addon
 spec:
   vars:
-    # Argo CD cluster name; its version lives in inventory/<cluster>.yaml
-    - name: cluster
+    # Ring name; its version lives in inventory/rings/<ring>.yaml (clusters join via the addon_ring label)
+    - name: ring
   steps:
-    # Current addon chart version in the target cluster's inventory file
+    # Current addon chart version in the target ring file
     - uses: yaml-parse
       as: current-version
       config:
-        path: ./out/inventory/${{ vars.cluster }}.yaml
+        path: ./out/inventory/rings/${{ vars.ring }}.yaml
         outputs:
           - name: version
             fromExpression: addons.eraser.version
 
-    # Update the chart version in the target cluster's inventory file
+    # Update the chart version in the target ring file
     - uses: yaml-update
       as: update-settings
       config:
-        path: ./out/inventory/${{ vars.cluster }}.yaml
+        path: ./out/inventory/rings/${{ vars.ring }}.yaml
         updates:
           - key: addons.eraser.version
             value: ${{ chartFrom('https://eraser-dev.github.io/eraser/charts', 'eraser', warehouse('eraser-charts')).Version }}
@@ -59,15 +59,15 @@ spec:
       value: https://github.com/thatmlopsguy/dokaseca-addons.git
     - name: openPR
       value: "true"
-    # Human-readable list of the clusters updated, used in the commit message and PR title
-    - name: clusters
+    # Human-readable list of the rings updated, used in the commit message and PR title
+    - name: rings
   steps:
     # Commit changes
     - uses: git-commit
       as: commit
       config:
         path: ./out
-        message: "kargo: promote Eraser addon to ${{ chartFrom('https://eraser-dev.github.io/eraser/charts', 'eraser', warehouse('eraser-charts')).Version }} (${{ vars.clusters }})"
+        message: "kargo: promote Eraser addon to ${{ chartFrom('https://eraser-dev.github.io/eraser/charts', 'eraser', warehouse('eraser-charts')).Version }} (ring ${{ vars.rings }})"
 
     # Push to feature branch and open PR
     - uses: git-push
@@ -85,7 +85,7 @@ spec:
         provider: github
         sourceBranch: ${{ task.outputs['push'].branch }}
         targetBranch: main
-        title: "kargo: promote Eraser addon to ${{ chartFrom('https://eraser-dev.github.io/eraser/charts', 'eraser', warehouse('eraser-charts')).Version }} (${{ vars.clusters }})"
+        title: "kargo: promote Eraser addon to ${{ chartFrom('https://eraser-dev.github.io/eraser/charts', 'eraser', warehouse('eraser-charts')).Version }} (ring ${{ vars.rings }})"
         labels: ["kargo", "addon-promotion", "eraser", "${{ ctx.stage }}"]
 
     - uses: git-wait-for-pr
