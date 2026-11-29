@@ -33,7 +33,7 @@ addons:
   backstage:
     version: 0.3.1
   ballast:
-    version: 0.6.0
+    version: 0.7.1
   capi-operator:
     version: 0.30.0
   capsule:
