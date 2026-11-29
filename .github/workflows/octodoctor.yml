@@ -7,6 +7,10 @@ on:
       - "argocd/**"
       - ".octodoctor.yaml"
   pull_request:
+    branches: [main]
+    paths:
+      - "argocd/**"
+      - ".octodoctor.yaml"
   workflow_dispatch: # Allow manual triggers
 
 jobs:
