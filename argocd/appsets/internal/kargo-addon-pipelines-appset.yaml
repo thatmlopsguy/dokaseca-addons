@@ -27,7 +27,7 @@ spec:
                 - path: 'kargo/addons/*.yaml'
   template:
     metadata:
-      name: kargo-{{name}}-{{addon}}
+      name: kargo-{{addon}}
       labels:
         addon: '{{addon}}'
     spec:
