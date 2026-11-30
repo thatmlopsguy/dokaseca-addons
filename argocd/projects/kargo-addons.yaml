@@ -5,13 +5,13 @@ metadata:
     argocd-autopilot.argoproj-labs.io/default-dest-server: https://kubernetes.default.svc
     argocd.argoproj.io/sync-options: PruneLast=true
     argocd.argoproj.io/sync-wave: '-1000' # ensures this project is created before any applications
-  name: addons
+  name: kargo-cluster-addons
   namespace: argocd
 spec:
   clusterResourceWhitelist:
     - group: '*'
       kind: '*'
-  description: addons project
+  description: Kargo Promotion Cluster addons project
   destinations:
     - namespace: '*'
       server: '*'

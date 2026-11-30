@@ -31,7 +31,7 @@ spec:
       labels:
         addon: '{{addon}}'
     spec:
-      project: addons
+      project: kargo-cluster-addons
       sources:
         - repoURL: '{{metadata.annotations.addons_repo_url}}'
           targetRevision: '{{metadata.annotations.addons_repo_revision}}'
