@@ -175,7 +175,7 @@ addons:
   kubescape:
     version: 1.26.4
   kueue:
-    version: 0.17.0
+    version: 0.21.0
   kuik:
     version: 2.2.1
   kured:
