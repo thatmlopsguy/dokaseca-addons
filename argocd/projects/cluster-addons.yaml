@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  annotations:
+    argocd-autopilot.argoproj-labs.io/default-dest-server: https://kubernetes.default.svc
+    argocd.argoproj.io/sync-options: PruneLast=true
+    argocd.argoproj.io/sync-wave: '-1000' # ensures this project is created before any applications
+  name: addons
+  namespace: argocd
+spec:
+  clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'
+  description: Cluster addons project
+  destinations:
+    - namespace: '*'
+      server: '*'
+  namespaceResourceWhitelist:
+    - group: '*'
+      kind: '*'
+  sourceRepos:
+    - '*'
+    # - 'https://github.com/thatmlopsguy/dokaseca-addons.git'
+    # - 'https://thatmlopsguy.github.io/helm-charts'
+    # - 'https://charts.jetstack.io'
+    # - 'https://charts.external-secrets.io'
+    # - 'https://kubernetes.github.io/**'
+    # - 'https://metallb.github.io/metallb'
+    # - 'ghcr.io/octopusdeploy/charts'
+    # - 'docker.gitea.com/charts'
