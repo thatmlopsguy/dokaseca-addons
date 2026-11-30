@@ -25,7 +25,9 @@ as described in [ADR 0001](../docs/adr/0001-ring-based-addon-promotion.md).
 Each ring file holds all its addons, so promotions of different addons can edit the same file at the same time.
 Version bumps touch different lines and merge cleanly: Kargo rebases its direct pushes, and on GitHub a PR may
 only need **Update branch**. Two addons promoted to a ring for the *first* time at once are both appended at
-the end of the file; that second PR needs a rebase by hand.
+the end of the file; that second PR needs a rebase by hand. Pinning a new addon with the placeholder
+`version: 0.0.0` avoids this and makes its first promotion PR read `from 0.0.0 -> <version>`; see
+[kargo/README.md](../kargo/README.md#placeholder-version-for-a-new-addon) for the caveats.
 
 A cluster's ring comes from the `addon_ring` label on its Argo CD cluster secret, set by
 dokaseca-control-plane. A cluster with no `addon_ring` label, or a label naming a ring that has no file,

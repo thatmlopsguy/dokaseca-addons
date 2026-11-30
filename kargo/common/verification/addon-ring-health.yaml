@@ -1,0 +1,40 @@
+# Ring-level health gate for addon Stages (ADR 0001, section 4), used when an addon pipeline sets
+# verification.enabled: true. Passes when at least 99% of the addon's Argo CD Applications in the
+# Stage's rings are Healthy and Synced; rings with no Applications yet count as healthy.
+#
+# Prerequisites on the Kargo control-plane cluster:
+#   - Argo Rollouts CRDs (Kargo runs the AnalysisRuns itself)
+#   - Argo CD exporting the `addon` and `addon_ring` Application labels as metrics, e.g. argo-cd chart values:
+#       controller.metrics.applicationLabels: {enabled: true, labels: [addon, addon_ring]}
+#   - A Prometheus scraping the Argo CD application controller
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ClusterAnalysisTemplate
+metadata:
+  name: addon-ring-health
+spec:
+  args:
+    - name: addon
+    # Regex alternation of ring names, e.g. "prod-aws-us-east" or "stg-aws|stg-gcp"
+    - name: rings
+    - name: prometheusAddress
+      value: http://kube-prometheus-stack-prometheus.monitoring.svc:9090
+  metrics:
+    - name: addon-ring-healthy-ratio
+      # Give Argo CD time to pick up the promoted version before judging the ring
+      initialDelay: 5m
+      interval: 1m
+      count: 5
+      failureLimit: 1
+      successCondition: len(result) > 0 && result[0] >= 0.99
+      provider:
+        prometheus:
+          address: '{{args.prometheusAddress}}'
+          # The numerator falls back to 0 so an all-unhealthy ring fails; only an empty ring
+          # (no denominator) falls through to vector(1).
+          query: |
+            (
+              (sum(argocd_app_info{label_addon="{{args.addon}}", label_addon_ring=~"{{args.rings}}", health_status="Healthy", sync_status="Synced"}) or vector(0))
+              /
+              sum(argocd_app_info{label_addon="{{args.addon}}", label_addon_ring=~"{{args.rings}}"})
+            ) or vector(1)
