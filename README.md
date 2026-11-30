@@ -21,7 +21,7 @@
   <a href="https://github.com/thatmlopsguy/dokaseca-addons/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="License"></a>
   <a href="https://thatmlopsguy.github.io/dokaseca-control-plane/"><img src="https://img.shields.io/website-up-down-green-red/http/shields.io.svg" alt="Website"></a>
   <a href="https://github.com/thatmlopsguy/dokaseca-addons/actions/workflows/pre-commit.yml"><img src="https://github.com/thatmlopsguy/dokaseca-addons/workflows/Pre-commit%20Checks/badge.svg" alt="Pre-commit"></a>
-  <a href="https://github.com/thatmlopsguy/dokaseca-addons/actions/workflows/promoter.yml"><img src="https://github.com/thatmlopsguy/dokaseca-addons/actions/workflows/promoter.yml/badge.svg" alt="ArgoCD Promoter"></a>
+  <a href="https://github.com/thatmlopsguy/dokaseca-addons/actions/workflows/octodoctor.yml"><img src="https://github.com/thatmlopsguy/dokaseca-addons/actions/workflows/octodoctor.yml/badge.svg" alt="OctoDoctor"></a>
 </div>
 
 >⚠️ Note
