@@ -1,11 +1,11 @@
 ---
-# Shared Kargo ClusterPromotionTasks used by every addon pipeline (kargo/shared).
+# Shared Kargo ClusterPromotionTasks used by every addon pipeline (kargo/common).
 # Deployed only to the Kargo instance that promotes addon versions: a cluster labelled
 # enable_kargo_addon_pipelines: 'true'. See kargo/README.md.
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
-  name: kargo-shared
+  name: kargo-common
   namespace: argocd
 spec:
   syncPolicy:
@@ -18,13 +18,13 @@ spec:
             enable_kargo_addon_pipelines: 'true'
   template:
     metadata:
-      name: kargo-shared-{{name}}
+      name: kargo-common-{{name}}
     spec:
       project: addons
       source:
         repoURL: '{{metadata.annotations.addons_repo_url}}'
         targetRevision: '{{metadata.annotations.addons_repo_revision}}'
-        path: kargo/shared
+        path: kargo/common
       destination:
         name: '{{name}}'
       syncPolicy:

@@ -28,15 +28,15 @@ help: ## Show this help
 	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage: \033[36m\033[0m\n"} /^[a-zA-Z0-9_-]+:.*?##/ { printf "  \033[36m%-26s\033[0m %s\n", $$1, $$2 } /^##@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) } ' $(MAKEFILE_LIST)
 
 ##@ Development
-.PHONY: pre-commit-install pre-commit-run pre-commit-update
+.PHONY: pre-commit-install pre-commit-run pre-commit-update octodoctor
 pre-commit-run: ## Execute pre-commit git-hooks
-	@uvx prek run -a
+	@prek run -a
 
 pre-commit-install: ## Install pre-commit git-hooks
-	@uvx prek install
+	@prek install
 
 pre-commit-update: ## Update pre-commit git-hooks
-	@uvx pre-commit-update
+	@prek update
 
 octodoctor: ## Lint argocd appsets
 	@octodoctor -d argocd/appsets
@@ -46,9 +46,9 @@ argocd-restart: ## Restart ArgoCD ApplicationSet controller to apply changes
 	@kubectl -n argocd rollout restart deployment argo-cd-argocd-applicationset-controller
 
 ##@ Documentation
-.PHONY: docs-serve docs-build adr-list
+.PHONY: docs-serve docs-build
 docs-serve: ## Start a local web server for serving documentation
-	@uv run mkdocs serve || echo "Error running mkdocs serve. Have you run make install?"
+	@uv run --group docs mkdocs serve || echo "Error running mkdocs serve. Have you run make install?"
 
 docs-build: ## Build the documentation site
-	@uv run mkdocs build
+	@uv run --group docs mkdocs build
