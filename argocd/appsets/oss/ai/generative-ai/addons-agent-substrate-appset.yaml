@@ -1,0 +1,87 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: addons-agent-substrate
+  namespace: argocd
+spec:
+  syncPolicy:
+    preserveResourcesOnDeletion: false
+  generators:
+    # Ring version (inventory/rings/<addon_ring>.yaml, written by Kargo) with an optional
+    # per-cluster override merged on top by cluster name (docs/adr/0001-ring-based-addon-promotion.md).
+    # Both children are matrices so each git generator can read the cluster's repo annotations.
+    - merge:
+        mergeKeys:
+          - name
+        generators:
+          - matrix:
+              generators:
+                - clusters:
+                    selector:
+                      matchLabels:
+                        enable_agent_substrate: 'true'
+                      matchExpressions:
+                        - key: addon_ring
+                          operator: Exists
+                    values:
+                      addonChart: substrate
+                      addonChartRepository: ghcr.io/kagent-dev/substrate/helm
+                      addonChartNamespace: ate-system
+                - git:
+                    repoURL: '{{metadata.annotations.addons_repo_url}}'
+                    revision: '{{metadata.annotations.addons_repo_revision}}'
+                    files:
+                      - path: 'inventory/rings/{{metadata.labels.addon_ring}}.yaml'
+          - matrix:
+              generators:
+                - clusters:
+                    selector:
+                      matchLabels:
+                        enable_agent_substrate: 'true'
+                - git:
+                    repoURL: '{{metadata.annotations.addons_repo_url}}'
+                    revision: '{{metadata.annotations.addons_repo_revision}}'
+                    files:
+                      - path: 'inventory/overrides/{{name}}.yaml'
+      # Skip clusters without a version after merging their ring and override
+      selector:
+        matchExpressions:
+          - key: addons.agent-substrate.version
+            operator: Exists
+  template:
+    metadata:
+      name: addon-{{name}}-{{values.addonChart}}
+      labels:
+        addon: 'agent-substrate'
+        addon_ring: '{{ metadata.labels.addon_ring }}'
+    spec:
+      project: addons
+      sources:
+        - repoURL: '{{metadata.annotations.addons_repo_url}}'
+          targetRevision: '{{metadata.annotations.addons_repo_revision}}'
+          ref: values
+        - chart: '{{values.addonChart}}-crds'
+          repoURL: '{{values.addonChartRepository}}'
+          targetRevision: '{{addons.agent-substrate.version}}'
+          helm:
+            releaseName: '{{values.addonChart}}-crds'
+        - chart: '{{values.addonChart}}'
+          repoURL: '{{values.addonChartRepository}}'
+          targetRevision: '{{addons.agent-substrate.version}}'
+          helm:
+            releaseName: '{{values.addonChart}}'
+            ignoreMissingValueFiles: true
+            valueFiles:
+              - $values/configs/addons/environments/default/agent-substrate/values.yaml
+              - $values/configs/addons/environments/{{metadata.labels.environment}}/agent-substrate/values.yaml
+              - $values/configs/addons/regions/{{metadata.labels.region}}/agent-substrate/values.yaml
+              - $values/configs/addons/clusters/{{name}}/agent-substrate/values.yaml
+      destination:
+        namespace: '{{values.addonChartNamespace}}'
+        name: '{{name}}'
+      syncPolicy:
+        automated: {}
+        syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true

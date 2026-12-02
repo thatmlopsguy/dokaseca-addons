@@ -28,3 +28,7 @@ spec:
     # - 'https://metallb.github.io/metallb'
     # - 'ghcr.io/octopusdeploy/charts'
     # - 'docker.gitea.com/charts'
+    # Addon Helm charts only from the internal OCI mirror, where every chart and the images it references are
+    # signed with cosign
+    # This repository: values files ($values ref sources), in-repo kustomize addons
+    #- 'https://github.com/thatmlopsguy/dokaseca-addons.git'

@@ -2,6 +2,10 @@
 # Addons with a Kargo pipeline (kargo/addons/<addon>.yaml) are written by Kargo; do not pin individual
 # clusters here, use inventory/overrides/<cluster>.yaml. See docs/adr/0001-ring-based-addon-promotion.md.
 addons:
+  agent-sandbox:
+    version: v1.0.12
+  agentgateway:
+    version: 1.7.0
   airflow:
     version: 1.22.0
   alertmanager:
@@ -120,6 +124,8 @@ addons:
     version: 4.7.0
   k8s-monitoring:
     version: 4.0.0
+  kagent:
+    version: 1.0.1
   kafbat-ui:
     version: 1.6.5
   kai-scheduler:
