@@ -62,6 +62,8 @@ This catalog contains **kubernetes addons** organized by category, all deployabl
 | Machine Learning      | llm-d                         | llm-d                         | LLM deployment and management platform                                          |
 | Machine Learning      | langfuse                      | langfuse                      | LLM engineering platform                                                        |
 | Machine Learning      | langtrace                     | langtrace                     | LLM observability platform                                                      |
+| Machine Learning      | kagent                        | kagent                        | Kubernetes agent framework                                                      |
+| Machine Learning      | agent-substrate               | ate-system                    | Sandboxed agent runtime                                                         |
 | Machine Learning      | arize phoenix                 | phoenix                       | Open-source platform for agent development and evaluation                       |
 | Machine Learning      | litellm                       | litellm                       | Unified API for 100+ LLMs                                                       |
 | Machine Learning      | litellm-operator              | litellm-operator              | Kubernetes operator for LiteLLM                                                 |
@@ -73,6 +75,7 @@ This catalog contains **kubernetes addons** organized by category, all deployabl
 | Messaging             | rabbitmq-cluster-operator     | rabbitmq-system               | RabbitMQ cluster operator                                                       |
 | Messaging             | strimzi-kafka-operator        | strimzi-system                | Apache Kafka on Kubernetes                                                      |
 | Networking            | cilium                        | kube-system                   | eBPF-based networking and security                                              |
+| Networking            | agentgateway                  | agentgateway-system           | AI gateway; requires Gateway API CRDs                                           |
 | Networking            | ingress-nginx                 | ingress-nginx                 | NGINX Ingress Controller                                                        |
 | Networking            | istio                         | istio-system                  | Istio service mesh                                                              |
 | Networking            | kube-vip                      | kube-system                   | Virtual IP and load balancer for Kubernetes                                     |
