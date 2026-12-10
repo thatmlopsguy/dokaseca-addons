@@ -4,6 +4,8 @@
 addons:
   agent-sandbox:
     version: v1.0.12
+  agent-substrate:
+    version: 1.0.0
   agentgateway:
     version: 1.7.0
   airflow:
@@ -94,6 +96,8 @@ addons:
     version: 17.3.3
   gateway-api:
     version: v1.4.0
+  gateway-api-inference:
+    version: v1.6.2
   gateways:
     version: 0.1.3
   gitea:
