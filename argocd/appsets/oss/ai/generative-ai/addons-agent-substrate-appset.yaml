@@ -77,6 +77,19 @@ spec:
               - $values/configs/addons/environments/{{metadata.labels.environment}}/agent-substrate/values.yaml
               - $values/configs/addons/regions/{{metadata.labels.region}}/agent-substrate/values.yaml
               - $values/configs/addons/clusters/{{name}}/agent-substrate/values.yaml
+        # atelet ships as its own chart (the substrate chart's atelet.enabled is deprecated)
+        # and must move in step with the substrate release.
+        - chart: '{{values.addonChart}}-atelet'
+          repoURL: '{{values.addonChartRepository}}'
+          targetRevision: '{{addons.agent-substrate.version}}'
+          helm:
+            releaseName: '{{values.addonChart}}-atelet'
+            ignoreMissingValueFiles: true
+            valueFiles:
+              - $values/configs/addons/environments/default/agent-substrate/substrate-atelet-values.yaml
+              - $values/configs/addons/environments/{{metadata.labels.environment}}/agent-substrate/substrate-atelet-values.yaml
+              - $values/configs/addons/regions/{{metadata.labels.region}}/agent-substrate/substrate-atelet-values.yaml
+              - $values/configs/addons/clusters/{{name}}/agent-substrate/substrate-atelet-values.yaml
       destination:
         namespace: '{{values.addonChartNamespace}}'
         name: '{{name}}'

@@ -23,6 +23,10 @@ environment: dev
 cloud: onprem
 region: us-east
 addons:
+  agent-substrate:
+    version: 1.1.0-rc.1
+  kagent:
+    version: 1.1.0-beta2
   eraser:
     version: 1.4.1
   airflow:

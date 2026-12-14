@@ -1,0 +1,14 @@
+controller:
+  substrateClientCertificate:
+    enabled: true
+substrateWorkerPool:
+  create: true
+  sandboxClass: gvisor
+  workerImage: ghcr.io/kagent-dev/substrate/ateworker-gvisor:v1.1.0-rc.1
+harnesses:
+  enabled: true
+  snapshotLocation: s3://ate-snapshots/kagent/
+examples:
+  enabled: false
+kagent-tools:
+  enabled: false

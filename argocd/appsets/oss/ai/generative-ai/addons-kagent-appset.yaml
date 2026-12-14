@@ -87,3 +87,8 @@ spec:
         syncOptions:
           - CreateNamespace=true
           - ServerSideApply=true
+        retry:
+          limit: 8
+          backoff:
+            duration: 10s
+            maxDuration: 2m

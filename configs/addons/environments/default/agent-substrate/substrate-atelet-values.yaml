@@ -1,0 +1,12 @@
+preview:
+  - PerTemplateSnapshotLocation
+  - GoldenEgressPolicy
+objectStore:
+  backend: s3
+  endpoint: http://substrate-rustfs.ate-system.svc:9000
+  region: us-east-1
+  pathStyle: true
+  credentialsSecret: external-s3
+atelet:
+  extraArgs:
+    - --localhost-registry-replacement=standalone-dev-us-east-onprem-registry:5000
