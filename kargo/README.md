@@ -40,6 +40,26 @@ Commits and PR titles name the previous and the promoted version, e.g.
 3. The addon's ApplicationSet reads the ring file for every cluster whose `addon_ring` label names the ring,
    merges an optional `inventory/overrides/<cluster>.yaml` on top, and sets the chart `targetRevision`.
 
+### Multiple charts
+
+List the chart URLs under `chart.repoURLs`. The first chart's version is written to
+`addons.<addon>.version`:
+
+```yaml
+chart:
+  repoURLs:
+    - oci://ghcr.io/buoyantio/charts/gateway
+    - oci://cr.kinference.ai/kinference-ai/charts/kinference
+```
+
+Single-chart pipelines can continue to use `chart.repoURL`; do not set it together with `chart.repoURLs`.
+All URLs share `name`, `semverConstraint`, and `discoveryLimit`. Classic repositories require the same
+chart name; OCI URLs include the chart name and cannot be mixed with classic repositories. A Warehouse
+produces Freight containing the latest discovered version of each subscription, but the promotion writes
+only the first chart's version. Configure the ApplicationSet to use that version for all charts.
+Kargo does not verify that this version exists in the other repositories or is compatible with their charts;
+confirm that the charts share compatible version numbers before promoting.
+
 Default promotion policy per tier, set under `tiers` in [values.yaml](addon-pipeline/values.yaml):
 
 | Tier     | Stages                           | Auto-promote | Git                                |

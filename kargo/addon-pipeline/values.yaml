@@ -10,9 +10,12 @@ addon: ""
 category: ""
 
 chart:
-  # Required. Classic repository (https://...) together with `name`, or the full OCI chart
-  # reference (oci://registry/path/<chart>) without `name`.
+  # Use repoURL for one chart, or repoURLs for multiple charts. The first URL
+  # determines the shared promoted version. Do not set both.
   repoURL: ""
+  repoURLs: []
+  # Classic repositories (https://...) require a shared chart name; OCI URLs
+  # must include the chart name and leave this empty.
   name: ""
   # Empty means any stable version; prefer pinning a major, e.g. "^1.0.0".
   semverConstraint: ""

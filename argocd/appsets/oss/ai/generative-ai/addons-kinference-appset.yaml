@@ -1,0 +1,107 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: addons-kinference
+  namespace: argocd
+spec:
+  syncPolicy:
+    preserveResourcesOnDeletion: false
+  generators:
+    # Ring version (inventory/rings/<addon_ring>.yaml, written by Kargo) with an optional
+    # per-cluster override merged on top by cluster name (docs/adr/0001-ring-based-addon-promotion.md).
+    # Both children are matrices so each git generator can read the cluster's repo annotations.
+    - merge:
+        mergeKeys:
+          - name
+        generators:
+          - matrix:
+              generators:
+                - clusters:
+                    selector:
+                      matchLabels:
+                        enable_gateway_api: 'true'
+                        enable_kinference: 'true'
+                      matchExpressions:
+                        - key: addon_ring
+                          operator: Exists
+                    values:
+                      addonGatewayChart: gateway
+                      addonGatewayChartRepository: ghcr.io/buoyantio/charts
+                      addonChart: kinference
+                      addonChartRepository: cr.kinference.ai/kinference-ai/charts
+                      addonChartNamespace: kinference-system
+                - git:
+                    repoURL: '{{metadata.annotations.addons_repo_url}}'
+                    revision: '{{metadata.annotations.addons_repo_revision}}'
+                    files:
+                      - path: 'inventory/rings/{{metadata.labels.addon_ring}}.yaml'
+          - matrix:
+              generators:
+                - clusters:
+                    selector:
+                      matchLabels:
+                        enable_gateway_api: 'true'
+                        enable_kinference: 'true'
+                - git:
+                    repoURL: '{{metadata.annotations.addons_repo_url}}'
+                    revision: '{{metadata.annotations.addons_repo_revision}}'
+                    files:
+                      - path: 'inventory/overrides/{{name}}.yaml'
+      # Skip clusters without a version after merging their ring and override
+      selector:
+        matchExpressions:
+          - key: addons.kinference.version
+            operator: Exists
+  template:
+    metadata:
+      name: addon-{{name}}-{{values.addonGatewayChart}}
+      labels:
+        addon: 'kinference'
+        addon_ring: '{{ metadata.labels.addon_ring }}'
+    spec:
+      project: addons
+      sources:
+        - repoURL: '{{metadata.annotations.addons_repo_url}}'
+          targetRevision: '{{metadata.annotations.addons_repo_revision}}'
+          ref: values
+        - chart: '{{values.addonGatewayChart}}-crds'
+          repoURL: '{{values.addonGatewayChartRepository}}'
+          targetRevision: '{{addons.kinference.version}}'
+          helm:
+            releaseName: '{{values.addonGatewayChart}}-crds'
+        - chart: '{{values.addonGatewayChart}}'
+          repoURL: '{{values.addonGatewayChartRepository}}'
+          targetRevision: '{{addons.kinference.version}}'
+          helm:
+            releaseName: '{{values.addonGatewayChart}}'
+            ignoreMissingValueFiles: true
+            valueFiles:
+              - $values/configs/addons/environments/default/kinference/gateway.yaml
+              - $values/configs/addons/environments/{{metadata.labels.environment}}/kinference/gateway.yaml
+              - $values/configs/addons/regions/{{metadata.labels.region}}/kinference/gateway.yaml
+              - $values/configs/addons/clusters/{{name}}/kinference/gateway.yaml
+        - chart: '{{values.addonChart}}-crds'
+          repoURL: '{{values.addonChartRepository}}'
+          targetRevision: '{{addons.kinference.version}}'
+          helm:
+            releaseName: '{{values.addonChart}}-crds'
+        - chart: '{{values.addonChart}}'
+          repoURL: '{{values.addonChartRepository}}'
+          targetRevision: '{{addons.kinference.version}}'
+          helm:
+            releaseName: '{{values.addonChart}}'
+            ignoreMissingValueFiles: true
+            valueFiles:
+              - $values/configs/addons/environments/default/kinference/values.yaml
+              - $values/configs/addons/environments/{{metadata.labels.environment}}/kinference/values.yaml
+              - $values/configs/addons/regions/{{metadata.labels.region}}/kinference/values.yaml
+              - $values/configs/addons/clusters/{{name}}/kinference/values.yaml
+      destination:
+        namespace: '{{values.addonChartNamespace}}'
+        name: '{{name}}'
+      syncPolicy:
+        automated: {}
+        syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true

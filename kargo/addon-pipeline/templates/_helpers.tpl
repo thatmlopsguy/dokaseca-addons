@@ -6,12 +6,27 @@
 {{- printf "%s-charts" .Values.addon -}}
 {{- end -}}
 
+{{- define "addon-pipeline.chartRepoURLs" -}}
+{{- $urls := .Values.chart.repoURLs -}}
+{{- if not (kindIs "slice" $urls) -}}
+{{- fail "chart.repoURLs must be a list" -}}
+{{- end -}}
+{{- if and $urls .Values.chart.repoURL -}}
+{{- fail "set either chart.repoURL or chart.repoURLs, not both" -}}
+{{- end -}}
+{{- if not $urls -}}
+{{- $urls = list .Values.chart.repoURL -}}
+{{- end -}}
+{{- toJson $urls -}}
+{{- end -}}
+
 {{/* Kargo expression resolving the promoted chart version from the Freight. */}}
 {{- define "addon-pipeline.versionExpr" -}}
+{{- $repo := first (include "addon-pipeline.chartRepoURLs" . | fromJsonArray) -}}
 {{- if .Values.chart.name -}}
-{{- printf "${{ quote(chartFrom('%s', '%s').Version) }}" .Values.chart.repoURL .Values.chart.name -}}
+{{- printf "${{ quote(chartFrom('%s', '%s').Version) }}" $repo .Values.chart.name -}}
 {{- else -}}
-{{- printf "${{ quote(chartFrom('%s').Version) }}" .Values.chart.repoURL -}}
+{{- printf "${{ quote(chartFrom('%s').Version) }}" $repo -}}
 {{- end -}}
 {{- end -}}
 
@@ -38,17 +53,26 @@ compose-output of each write-<ring> task step. Distinct versions are joined, e.g
 {{- if not (regexMatch "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$" (toString .Values.category)) -}}
 {{- fail (printf "category is required and must be a DNS label (folder under argocd/appsets/<group>/), got %q" (toString .Values.category)) -}}
 {{- end -}}
-{{- $repo := .Values.chart.repoURL -}}
+{{- $seen := dict -}}
+{{- range $repo := (include "addon-pipeline.chartRepoURLs" . | fromJsonArray) -}}
+{{- if not (kindIs "string" $repo) -}}
+{{- fail "chart repository URLs must be strings" -}}
+{{- end -}}
+{{- if hasKey $seen $repo -}}
+{{- fail (printf "duplicate chart repository URL %q" $repo) -}}
+{{- end -}}
+{{- $_ := set $seen $repo true -}}
 {{- if hasPrefix "oci://" $repo -}}
-{{- if .Values.chart.name -}}
-{{- fail "chart.name must be empty for OCI charts; put the chart in chart.repoURL" -}}
+{{- if $.Values.chart.name -}}
+{{- fail "chart.name must be empty for OCI charts; include the chart name in the URL" -}}
 {{- end -}}
 {{- else if regexMatch "^https?://" $repo -}}
-{{- if not .Values.chart.name -}}
+{{- if not $.Values.chart.name -}}
 {{- fail "chart.name is required for http(s) chart repositories" -}}
 {{- end -}}
 {{- else -}}
-{{- fail (printf "chart.repoURL must start with https://, http:// or oci://, got %q" $repo) -}}
+{{- fail (printf "chart repository URL must start with https://, http:// or oci://, got %q" $repo) -}}
+{{- end -}}
 {{- end -}}
 {{- end -}}
 

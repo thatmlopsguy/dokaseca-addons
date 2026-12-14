@@ -7,12 +7,14 @@ metadata:
 spec:
   interval: {{ .Values.warehouse.interval }}
   subscriptions:
+    {{- range $repo := (include "addon-pipeline.chartRepoURLs" . | fromJsonArray) }}
     - chart:
-        repoURL: {{ .Values.chart.repoURL | quote }}
-        {{- with .Values.chart.name }}
+        repoURL: {{ $repo | quote }}
+        {{- with $.Values.chart.name }}
         name: {{ . | quote }}
         {{- end }}
-        {{- with .Values.chart.semverConstraint }}
+        {{- with $.Values.chart.semverConstraint }}
         semverConstraint: {{ . | quote }}
         {{- end }}
-        discoveryLimit: {{ int .Values.chart.discoveryLimit }}
+        discoveryLimit: {{ int $.Values.chart.discoveryLimit }}
+    {{- end }}
