@@ -99,7 +99,8 @@ spec:
     - name: openPR
       value: "true"
     # PR description (Markdown), e.g. the helm diff from argoWorkflows.diffTemplate. Kargo ignores empty
-    # values (an empty default makes a var required), so the default is an expression evaluating to "".
+    # values (an empty default makes a var required), so the default is an expression evaluating to "";
+    # open-pr then substitutes a generic description.
     - name: description
       value: ${{ "" }}
   steps:
@@ -133,7 +134,8 @@ spec:
         sourceBranch: ${{ task.outputs['push-branch'].branch }}
         targetBranch: ${{ vars.gitBranch }}
         title: "kargo: promote ${{ vars.addon }} addon from ${{ vars.previousVersion }} -> ${{ vars.version }} (ring ${{ vars.rings }})"
-        description: ${{ vars.description }}
+        # git-open-pr rejects an empty description: fall back when there is no diff workflow or it output nothing
+        description: "${{ vars.description != '' ? vars.description : 'Promotes the ' + vars.addon + ' addon from ' + vars.previousVersion + ' to ' + vars.version + ' in ring(s) ' + vars.rings + ' (stage ' + ctx.stage + ').' }}"
         labels: ["kargo", "addon-promotion", "${{ vars.addon }}", "${{ vars.category }}", "${{ ctx.stage }}"]
 
     - uses: git-wait-for-pr
