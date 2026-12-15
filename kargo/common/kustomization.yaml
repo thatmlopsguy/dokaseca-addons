@@ -4,3 +4,5 @@ resources:
   - promotion-tasks.yaml
   # Opt-in ring health gate; requires the Argo Rollouts CRDs
   # - verification
+  # Opt-in Argo Workflows promotion hooks; requires the argo-workflows addon on the Kargo cluster
+  - argo-workflows

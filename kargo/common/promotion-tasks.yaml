@@ -1,5 +1,6 @@
 # Promotion steps shared by every addon pipeline rendered from kargo/addon-pipeline.
 # A Stage runs: addon-repo-checkout → addon-ring-version-write (once per ring) → addon-repo-publish.
+# Optional argo-workflow-run steps wrap that sequence to run custom steps (see argoWorkflows in values.yaml).
 # See docs/adr/0001-ring-based-addon-promotion.md.
 ---
 apiVersion: kargo.akuity.io/v1alpha1
@@ -136,3 +137,80 @@ spec:
       config:
         repoURL: ${{ vars.gitRepoURL }}
         prNumber: ${{ task.outputs['open-pr'].pr.id }}
+---
+# Kargo OSS has no custom steps: this submits an Argo Workflows WorkflowTemplate through the Argo
+# Server REST API and waits for the Workflow to finish, failing the promotion if the Workflow fails.
+# Needs the kargo/common/argo-workflows resources (API token and RBAC) on the Kargo cluster.
+apiVersion: kargo.akuity.io/v1alpha1
+kind: ClusterPromotionTask
+metadata:
+  name: argo-workflow-run
+spec:
+  vars:
+    # WorkflowTemplate to submit; it must declare the addon, version, rings, stage and promotion parameters
+    - name: workflowTemplate
+    - name: argoServerURL
+      value: http://argo-workflows-server.argo.svc:2746
+    - name: argoNamespace
+      value: argo
+    # Generic Secret in kargo-shared-resources whose `token` key is a bearer token for the Argo Server
+    - name: tokenSecret
+      value: argo-workflows-kargo-token
+    - name: addon
+    - name: version
+    - name: rings
+  steps:
+    - uses: http
+      as: submit
+      config:
+        method: POST
+        url: ${{ vars.argoServerURL }}/api/v1/workflows/${{ vars.argoNamespace }}/submit
+        headers:
+          - name: Authorization
+            value: Bearer ${{ sharedSecret(vars.tokenSecret).token }}
+          - name: Content-Type
+            value: application/json
+        # Keep a space between closing braces: "}}" would end the expression early
+        body: |-
+          ${{ quote({
+            "resourceKind": "WorkflowTemplate",
+            "resourceName": vars.workflowTemplate,
+            "submitOptions": {
+              "generateName": vars.workflowTemplate + "-",
+              "labels": "kargo.akuity.io/project=" + ctx.project + ",kargo.akuity.io/stage=" + ctx.stage,
+              "parameters": [
+                "addon=" + vars.addon,
+                "version=" + vars.version,
+                "rings=" + vars.rings,
+                "stage=" + ctx.stage,
+                "promotion=" + ctx.promotion
+              ]
+            } }) }}
+        successExpression: response.status == 200
+        # 4xx (bad token, missing template or parameter) will not fix itself; 5xx is retried
+        failureExpression: response.status >= 400 && response.status < 500
+        errorExpression: "'Argo Workflows submit failed (' + string(response.status) + '): ' + string(response.body?.message ?? '')"
+        outputs:
+          - name: workflowName
+            fromExpression: response.body.metadata.name
+
+    - uses: http
+      as: wait
+      retry:
+        # Longest a Workflow may run before the promotion fails
+        timeout: 2h
+      config:
+        url: ${{ vars.argoServerURL }}/api/v1/workflows/${{ vars.argoNamespace }}/${{ task.outputs.submit.workflowName }}
+        headers:
+          - name: Authorization
+            value: Bearer ${{ sharedSecret(vars.tokenSecret).token }}
+        pollInterval: 20s
+        successExpression: response.status == 200 && response.body.status?.phase == 'Succeeded'
+        failureExpression: response.status == 200 && response.body.status?.phase in ['Failed', 'Error']
+        errorExpression: "'Workflow ' + response.body.metadata.name + ' ' + response.body.status.phase + ': ' + string(response.body.status?.message ?? '')"
+
+    # Exposed to the Stage as outputs['<task alias>'].workflowName
+    - uses: compose-output
+      as: output
+      config:
+        workflowName: ${{ task.outputs.submit.workflowName }}

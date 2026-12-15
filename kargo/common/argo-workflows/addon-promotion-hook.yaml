@@ -1,0 +1,65 @@
+# Example WorkflowTemplate run by addon promotions (argoWorkflows in kargo/addon-pipeline/values.yaml).
+# Kargo always passes the parameters below; replace the steps with your custom logic.
+# A non-zero exit fails the Workflow and, with it, the Kargo promotion.
+---
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: addon-promotion-hook
+  namespace: argo
+spec:
+  serviceAccountName: kargo-workflow-executor
+  entrypoint: main
+  activeDeadlineSeconds: 3600
+  ttlStrategy:
+    secondsAfterCompletion: 86400
+  podGC:
+    strategy: OnPodSuccess
+  arguments:
+    parameters:
+      - name: addon
+      - name: version
+      # Comma-separated rings the promotion updates, e.g. "prod-aws-us-east"
+      - name: rings
+      - name: stage
+      - name: promotion
+  templates:
+    - name: main
+      container:
+        image: alpine:3.22
+        command: [sh, -c]
+        args:
+          - |
+            echo "Kargo promotion {{workflow.parameters.promotion}} (stage {{workflow.parameters.stage}})"
+            echo "Addon {{workflow.parameters.addon}} -> {{workflow.parameters.version}} on rings {{workflow.parameters.rings}}"
+---
+# Identity the Workflow pods run as; the executor only needs to report task results.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kargo-workflow-executor
+  namespace: argo
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: kargo-workflow-executor
+  namespace: argo
+rules:
+  - apiGroups: [argoproj.io]
+    resources: [workflowtaskresults]
+    verbs: [create, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: kargo-workflow-executor
+  namespace: argo
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: kargo-workflow-executor
+subjects:
+  - kind: ServiceAccount
+    name: kargo-workflow-executor
+    namespace: argo

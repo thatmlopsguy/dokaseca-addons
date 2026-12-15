@@ -1,0 +1,51 @@
+# Lets Kargo submit and watch Workflows through the Argo Server (argo-workflow-run ClusterPromotionTask).
+# Assumes the argo-workflows addon runs on the Kargo cluster in the `argo` namespace, with the Argo Server
+# accepting client tokens (authModes include `client`, the chart default).
+#
+# The ServiceAccount lives in kargo-shared-resources so Kubernetes writes its token straight into a
+# Kargo generic credential, readable from promotion steps as sharedSecret('argo-workflows-kargo-token').token.
+# No token is stored in Git.
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: argo-workflows-kargo
+  namespace: kargo-shared-resources
+---
+apiVersion: v1
+kind: Secret
+type: kubernetes.io/service-account-token
+metadata:
+  name: argo-workflows-kargo-token
+  namespace: kargo-shared-resources
+  labels:
+    kargo.akuity.io/cred-type: generic
+  annotations:
+    kubernetes.io/service-account.name: argo-workflows-kargo
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: kargo-workflow-submitter
+  namespace: argo
+rules:
+  - apiGroups: [argoproj.io]
+    resources: [workflowtemplates]
+    verbs: [get, list]
+  - apiGroups: [argoproj.io]
+    resources: [workflows]
+    verbs: [create, get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: kargo-workflow-submitter
+  namespace: argo
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: kargo-workflow-submitter
+subjects:
+  - kind: ServiceAccount
+    name: argo-workflows-kargo
+    namespace: kargo-shared-resources

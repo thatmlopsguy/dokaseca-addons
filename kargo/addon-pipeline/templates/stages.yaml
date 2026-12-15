@@ -3,6 +3,8 @@
 {{- $version := include "addon-pipeline.versionExpr" . }}
 {{- range $stage := (include "addon-pipeline.stages" . | fromJson).stages }}
 {{- $tier := index $.Values.tiers $stage.tier | required (printf "tiers.%s is required" $stage.tier) }}
+{{- $wf := $.Values.argoWorkflows }}
+{{- $wfEnabled := or (not $wf.tiers) (has $stage.tier $wf.tiers) }}
 ---
 apiVersion: kargo.akuity.io/v1alpha1
 kind: Stage
@@ -39,6 +41,9 @@ spec:
         - name: openPR
           value: {{ ternary "true" "false" (eq (toString $tier.openPR) "true") | quote }}
       steps:
+        {{- if and $wfEnabled $wf.preTemplate }}
+        {{- include "addon-pipeline.argoWorkflowStep" (dict "alias" "workflow-pre" "template" $wf.preTemplate "wf" $wf "rings" $stage.rings) | nindent 8 }}
+        {{- end }}
         - task:
             name: addon-repo-checkout
             kind: ClusterPromotionTask
@@ -59,6 +64,9 @@ spec:
               value: {{ join ", " $stage.rings | quote }}
             - name: previousVersion
               value: {{ include "addon-pipeline.previousVersionExpr" $stage.rings | quote }}
+        {{- if and $wfEnabled $wf.postTemplate }}
+        {{- include "addon-pipeline.argoWorkflowStep" (dict "alias" "workflow-post" "template" $wf.postTemplate "wf" $wf "rings" $stage.rings) | nindent 8 }}
+        {{- end }}
   {{- if $.Values.verification.enabled }}
   verification:
     analysisTemplates:

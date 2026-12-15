@@ -111,3 +111,28 @@ Upstream "" means the Stage takes Freight straight from the Warehouse.
 {{- end -}}
 {{- toJson (dict "stages" $stages) -}}
 {{- end -}}
+
+{{/*
+Stage step running an Argo Workflows WorkflowTemplate through the argo-workflow-run ClusterPromotionTask.
+Takes a dict with alias, template (WorkflowTemplate name), wf (.Values.argoWorkflows) and rings.
+*/}}
+{{- define "addon-pipeline.argoWorkflowStep" -}}
+{{- if not (regexMatch "^[a-z0-9]([-.a-z0-9]*[a-z0-9])?$" .template) -}}
+{{- fail (printf "argoWorkflows templates must be WorkflowTemplate names, got %q" .template) -}}
+{{- end -}}
+- task:
+    name: argo-workflow-run
+    kind: ClusterPromotionTask
+  as: {{ .alias }}
+  vars:
+    - name: workflowTemplate
+      value: {{ .template | quote }}
+    - name: argoServerURL
+      value: {{ .wf.serverURL | trimSuffix "/" | quote }}
+    - name: argoNamespace
+      value: {{ .wf.namespace | quote }}
+    - name: tokenSecret
+      value: {{ .wf.tokenSecret | quote }}
+    - name: rings
+      value: {{ join "," .rings | quote }}
+{{- end -}}
