@@ -98,9 +98,10 @@ spec:
     # "true": push a branch, open a PR and wait for it to merge. Anything else: push to gitBranch.
     - name: openPR
       value: "true"
-    # PR description (Markdown), e.g. the helm diff from argoWorkflows.diffTemplate. Kargo treats an
-    # empty default as "required", so callers must set it, to "" when unused.
+    # PR description (Markdown), e.g. the helm diff from argoWorkflows.diffTemplate. Kargo ignores empty
+    # values (an empty default makes a var required), so the default is an expression evaluating to "".
     - name: description
+      value: ${{ "" }}
   steps:
     - uses: git-commit
       as: commit
@@ -164,8 +165,9 @@ spec:
     - name: version
     - name: rings
     # Extra Workflow parameters, one name=value per line; the WorkflowTemplate must declare them.
-    # Required (Kargo treats an empty default as unset): pass "" when there are none.
+    # Default is an expression evaluating to "": Kargo ignores empty values and would make the var required.
     - name: extraParameters
+      value: ${{ "" }}
   steps:
     - uses: http
       as: submit

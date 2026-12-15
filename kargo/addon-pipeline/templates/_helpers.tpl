@@ -135,8 +135,10 @@ Takes a dict with alias, template (WorkflowTemplate name), wf (.Values.argoWorkf
       value: {{ .wf.tokenSecret | quote }}
     - name: rings
       value: {{ join "," .rings | quote }}
+    {{- with .extraParameters }}
     - name: extraParameters
-      value: {{ join "\n" (.extraParameters | default list) | quote }}
+      value: {{ join "\n" . | quote }}
+    {{- end }}
 {{- end -}}
 
 {{/*

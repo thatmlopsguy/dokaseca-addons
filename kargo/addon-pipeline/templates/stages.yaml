@@ -69,8 +69,10 @@ spec:
               value: {{ join ", " $stage.rings | quote }}
             - name: previousVersion
               value: {{ include "addon-pipeline.previousVersionExpr" $stage.rings | quote }}
+            {{- if $diff }}
             - name: description
-              value: {{ if $diff }}{{ "${{ outputs['workflow-diff'].result }}" | quote }}{{ else }}""{{ end }}
+              value: {{ "${{ outputs['workflow-diff'].result }}" | quote }}
+            {{- end }}
         {{- if and $wfEnabled $wf.postTemplate }}
         {{- include "addon-pipeline.argoWorkflowStep" (dict "alias" "workflow-post" "template" $wf.postTemplate "wf" $wf "rings" $stage.rings) | nindent 8 }}
         {{- end }}
