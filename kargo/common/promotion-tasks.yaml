@@ -98,6 +98,9 @@ spec:
     # "true": push a branch, open a PR and wait for it to merge. Anything else: push to gitBranch.
     - name: openPR
       value: "true"
+    # PR description (Markdown), e.g. the helm diff from argoWorkflows.diffTemplate
+    - name: description
+      value: ""
   steps:
     - uses: git-commit
       as: commit
@@ -129,6 +132,7 @@ spec:
         sourceBranch: ${{ task.outputs['push-branch'].branch }}
         targetBranch: ${{ vars.gitBranch }}
         title: "kargo: promote ${{ vars.addon }} addon from ${{ vars.previousVersion }} -> ${{ vars.version }} (ring ${{ vars.rings }})"
+        description: ${{ vars.description }}
         labels: ["kargo", "addon-promotion", "${{ vars.addon }}", "${{ vars.category }}", "${{ ctx.stage }}"]
 
     - uses: git-wait-for-pr
@@ -159,6 +163,9 @@ spec:
     - name: addon
     - name: version
     - name: rings
+    # Extra Workflow parameters, one name=value per line; the WorkflowTemplate must declare them
+    - name: extraParameters
+      value: ""
   steps:
     - uses: http
       as: submit
@@ -178,13 +185,13 @@ spec:
             "submitOptions": {
               "generateName": vars.workflowTemplate + "-",
               "labels": "kargo.akuity.io/project=" + ctx.project + ",kargo.akuity.io/stage=" + ctx.stage,
-              "parameters": [
+              "parameters": concat([
                 "addon=" + vars.addon,
                 "version=" + vars.version,
                 "rings=" + vars.rings,
                 "stage=" + ctx.stage,
                 "promotion=" + ctx.promotion
-              ]
+              ], filter(split(vars.extraParameters, "\n"), # != ""))
             } }) }}
         successExpression: response.status == 200
         # 4xx (bad token, missing template or parameter) will not fix itself; 5xx is retried
@@ -208,9 +215,14 @@ spec:
         successExpression: response.status == 200 && response.body.status?.phase == 'Succeeded'
         failureExpression: response.status == 200 && response.body.status?.phase in ['Failed', 'Error']
         errorExpression: "'Workflow ' + response.body.metadata.name + ' ' + response.body.status.phase + ': ' + string(response.body.status?.message ?? '')"
+        outputs:
+          # Workflow output parameter with globalName `result`, empty if the WorkflowTemplate sets none
+          - name: result
+            fromExpression: "first(filter(response.body.status?.outputs?.parameters ?? [], .name == 'result'))?.value ?? ''"
 
-    # Exposed to the Stage as outputs['<task alias>'].workflowName
+    # Exposed to the Stage as outputs['<task alias>'].workflowName and .result
     - uses: compose-output
       as: output
       config:
         workflowName: ${{ task.outputs.submit.workflowName }}
+        result: ${{ task.outputs.wait.result }}

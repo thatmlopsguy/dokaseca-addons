@@ -3,3 +3,4 @@ kind: Kustomization
 resources:
   - kargo-access.yaml
   - addon-promotion-hook.yaml
+  - addon-helm-diff.yaml

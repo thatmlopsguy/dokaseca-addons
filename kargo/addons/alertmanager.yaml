@@ -10,4 +10,5 @@ chart:
 argoWorkflows:
   preTemplate: addon-promotion-hook
   postTemplate: addon-promotion-hook
+  diffTemplate: addon-helm-diff
   tiers: [dev]

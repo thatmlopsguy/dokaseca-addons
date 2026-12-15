@@ -56,6 +56,11 @@ spec:
             - name: ring
               value: {{ $ring }}
         {{- end }}
+        {{- $diff := and $wfEnabled $wf.diffTemplate }}
+        {{- if $diff }}
+        {{- $params := include "addon-pipeline.diffParameters" (dict "root" $ "stage" $stage) | fromJsonArray }}
+        {{- include "addon-pipeline.argoWorkflowStep" (dict "alias" "workflow-diff" "template" $wf.diffTemplate "wf" $wf "rings" $stage.rings "extraParameters" $params) | nindent 8 }}
+        {{- end }}
         - task:
             name: addon-repo-publish
             kind: ClusterPromotionTask
@@ -64,6 +69,10 @@ spec:
               value: {{ join ", " $stage.rings | quote }}
             - name: previousVersion
               value: {{ include "addon-pipeline.previousVersionExpr" $stage.rings | quote }}
+            {{- if $diff }}
+            - name: description
+              value: {{ "${{ outputs['workflow-diff'].result }}" | quote }}
+            {{- end }}
         {{- if and $wfEnabled $wf.postTemplate }}
         {{- include "addon-pipeline.argoWorkflowStep" (dict "alias" "workflow-post" "template" $wf.postTemplate "wf" $wf "rings" $stage.rings) | nindent 8 }}
         {{- end }}

@@ -1,0 +1,133 @@
+# Renders an addon chart at the version its rings pin today and at the promoted version, with the same
+# values files the addon ApplicationSet uses, and returns a Markdown `diff -u` of the manifests as the
+# global output parameter `result`. Kargo puts it in the promotion PR description
+# (argoWorkflows.diffTemplate in kargo/addon-pipeline/values.yaml).
+---
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: addon-helm-diff
+  namespace: argo
+spec:
+  serviceAccountName: kargo-workflow-executor
+  entrypoint: diff
+  activeDeadlineSeconds: 900
+  ttlStrategy:
+    secondsAfterCompletion: 86400
+  podGC:
+    strategy: OnPodSuccess
+  arguments:
+    parameters:
+      - name: addon
+      - name: version
+      # Version(s) the rings pinned before the promotion, e.g. "2.1.4" or "2.1.4, 2.2.0"; "none" if new to the rings
+      - name: previousVersion
+      - name: rings
+      - name: stage
+      - name: promotion
+      # Classic repository URL (with chartName) or full oci:// chart URL (chartName empty)
+      - name: chartRepoURL
+      - name: chartName
+        value: ""
+      - name: releaseName
+      - name: namespace
+      # Space-separated values files relative to the repository root, applied in order; missing ones are skipped
+      - name: valuesFiles
+        value: ""
+      - name: gitRepoURL
+      - name: gitBranch
+        value: main
+  templates:
+    - name: diff
+      outputs:
+        parameters:
+          - name: result
+            globalName: result
+            valueFrom:
+              path: /tmp/result.md
+      script:
+        image: alpine/helm:3.19.0
+        command: [sh]
+        env:
+          - name: HELM_CACHE_HOME
+            value: /tmp/helm/cache
+          - name: HELM_CONFIG_HOME
+            value: /tmp/helm/config
+          - name: HELM_DATA_HOME
+            value: /tmp/helm/data
+        source: |
+          set -eu
+          addon='{{workflow.parameters.addon}}'
+          to='{{workflow.parameters.version}}'
+          from_list='{{workflow.parameters.previousVersion}}'
+          repo='{{workflow.parameters.chartRepoURL}}'
+          chart='{{workflow.parameters.chartName}}'
+          release='{{workflow.parameters.releaseName}}'
+          namespace='{{workflow.parameters.namespace}}'
+          values_files='{{workflow.parameters.valuesFiles}}'
+          out=/tmp/result.md
+          # GitHub caps PR descriptions at 65536 characters
+          max_bytes=60000
+
+          git clone -q --depth 1 --branch '{{workflow.parameters.gitBranch}}' '{{workflow.parameters.gitRepoURL}}' /tmp/repo
+          set --
+          for f in $values_files; do
+            if [ -f "/tmp/repo/$f" ]; then set -- "$@" -f "/tmp/repo/$f"; used="${used:-}\`$f\` "; fi
+          done
+
+          # render <version> [helm args...]
+          render() {
+            v=$1; shift
+            if [ -n "$chart" ]; then
+              helm template "$release" "$chart" --repo "$repo" --version "$v" --namespace "$namespace" "$@"
+            else
+              helm template "$release" "$repo" --version "$v" --namespace "$namespace" "$@"
+            fi
+          }
+
+          {
+            echo "## Helm template diff"
+            echo
+            echo "Rendered manifests of \`$addon\` (\`helm template\`, values: ${used:-chart defaults}) before and after this promotion."
+          } > "$out"
+
+          # previousVersion lists each distinct version the rings pinned, comma-separated
+          for from in $(echo "$from_list" | tr ',' ' '); do
+            echo >> "$out"
+            echo "### $from -> $to" >> "$out"
+            echo >> "$out"
+            case "$from" in
+              none|0.0.0) echo "No previous version is deployed in these rings; nothing to compare." >> "$out"; continue ;;
+            esac
+            if [ "$from" = "$to" ]; then echo "Same version; nothing to compare." >> "$out"; continue; fi
+            render "$from" "$@" > /tmp/old.yaml
+            render "$to" "$@" > /tmp/new.yaml
+            if diff -u -L "$from" -L "$to" /tmp/old.yaml /tmp/new.yaml > /tmp/diff.txt; then
+              echo "No differences in the rendered manifests." >> "$out"
+              continue
+            fi
+            changed=$(grep -c '^[-+][^-+]' /tmp/diff.txt || true)
+            {
+              echo "<details><summary>$changed lines changed</summary>"
+              echo
+              echo '```diff'
+              cat /tmp/diff.txt
+              echo '```'
+              echo
+              echo "</details>"
+            } >> "$out"
+          done
+
+          if [ "$(wc -c < "$out")" -gt "$max_bytes" ]; then
+            head -c "$max_bytes" "$out" > /tmp/truncated.md
+            {
+              echo
+              echo '```'
+              echo
+              echo "</details>"
+              echo
+              echo "_Diff truncated at $max_bytes bytes. Run \`argo get -n {{workflow.namespace}} {{workflow.name}}\` or render locally for the full output._"
+            } >> /tmp/truncated.md
+            mv /tmp/truncated.md "$out"
+          fi
+          cat "$out"

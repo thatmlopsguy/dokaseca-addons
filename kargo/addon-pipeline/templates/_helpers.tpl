@@ -135,4 +135,31 @@ Takes a dict with alias, template (WorkflowTemplate name), wf (.Values.argoWorkf
       value: {{ .wf.tokenSecret | quote }}
     - name: rings
       value: {{ join "," .rings | quote }}
+    {{- with .extraParameters }}
+    - name: extraParameters
+      value: {{ join "\n" . | quote }}
+    {{- end }}
+{{- end -}}
+
+{{/*
+Workflow parameters for the argoWorkflows.diffTemplate step of a Stage: the chart source and the values
+files the addon ApplicationSet layers (environments/default, then the Stage tier's environment).
+Takes a dict with root (the chart context) and stage.
+*/}}
+{{- define "addon-pipeline.diffParameters" -}}
+{{- $v := .root.Values -}}
+{{- $repo := first (include "addon-pipeline.chartRepoURLs" .root | fromJsonArray) -}}
+{{- $chartDir := $v.chart.name | default (base $repo) -}}
+{{- $env := get (dict "dev" "dev" "stg" "stg" "canary" "prod" "prod" "prod") .stage.tier | default .stage.tier -}}
+{{- $params := list
+  (printf "previousVersion=%s" (include "addon-pipeline.previousVersionExpr" .stage.rings))
+  (printf "chartRepoURL=%s" $repo)
+  (printf "chartName=%s" $v.chart.name)
+  (printf "releaseName=%s" $chartDir)
+  (printf "namespace=%s" ($v.argoWorkflows.diffNamespace | default $v.addon))
+  (printf "valuesFiles=configs/addons/environments/default/%s/values.yaml configs/addons/environments/%s/%s/values.yaml" $chartDir $env $chartDir)
+  "gitRepoURL=${{ vars.gitRepoURL }}"
+  "gitBranch=${{ vars.gitBranch }}"
+-}}
+{{- toJson $params -}}
 {{- end -}}

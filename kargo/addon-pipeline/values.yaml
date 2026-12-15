@@ -77,6 +77,11 @@ argoWorkflows:
   preTemplate: ""
   # After the ring files are committed (and, with openPR, the PR merged); Argo CD may not have synced yet
   postTemplate: ""
+  # After the ring files are written, before publish: its `result` output becomes the PR description.
+  # addon-helm-diff (kargo/common/argo-workflows) diffs the rendered chart between the pinned and promoted versions.
+  diffTemplate: ""
+  # Namespace the chart is rendered for in the diff; empty means the addon name
+  diffNamespace: ""
   # Tiers the hooks run in (dev, stg, canary, prod); empty means all tiers
   tiers: []
   serverURL: http://argo-workflows-server.argo.svc:2746
