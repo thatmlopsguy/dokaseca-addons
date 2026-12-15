@@ -149,8 +149,6 @@ addons:
     version: 1.6.5
   kai-scheduler:
     version: v0.9.18
-  kargo:
-    version: 1.12.5
   karpor:
     version: 0.7.8
   keda:
