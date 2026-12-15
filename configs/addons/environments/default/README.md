@@ -26,7 +26,7 @@ OCI charts need no `helm repo add`; use the full `oci://` reference
 (`repoURL` + `/` + chart name):
 
 ```bash
-crane ls oci://ghcr.io/example/charts/my-chart
+crane ls ghcr.io/example/charts/my-chart
 helm show values oci://ghcr.io/example/charts/my-chart --version 1.2.3 > values.yaml
 ```
 

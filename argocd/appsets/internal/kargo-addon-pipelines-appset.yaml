@@ -42,7 +42,7 @@ spec:
           helm:
             releaseName: '{{addon}}'
             valueFiles:
-              - $values/kargo/addons/{{path.filename}}
+              - $values/configs/kargo/addons/{{path.filename}}
             parameters:
               - name: git.repoURL
                 value: '{{metadata.annotations.addons_repo_url}}'
