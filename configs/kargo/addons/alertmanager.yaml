@@ -3,7 +3,7 @@
 addon: alertmanager
 category: observability
 chart:
-  repoURL: https://prometheus-community.github.io/helm-charts
+  repoURL: oci://ghcr.io/prometheus-community/charts/alertmanager
   name: alertmanager
   semverConstraint: "^2.0.0"
 # Custom promotion steps run as Argo Workflows (kargo/common/argo-workflows)
