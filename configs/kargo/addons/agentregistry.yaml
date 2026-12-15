@@ -1,0 +1,7 @@
+---
+# Kargo pipeline for the agentregistry addon, rendered with kargo/addon-pipeline (defaults in its values.yaml).
+addon: agentregistry
+category: ai
+chart:
+  repoURL: oci://ghcr.io/agentregistry-dev/agentregistry/charts/agentregistry
+  name: agentregistry
