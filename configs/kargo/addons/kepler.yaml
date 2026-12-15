@@ -3,6 +3,6 @@
 addon: kepler
 category: cost
 chart:
-  repoURL: https://sustainable-computing-io.github.io/kepler-helm-chart
+  repoURL: oci://quay.io/sustainable_computing_io/charts/kepler
   name: kepler
   semverConstraint: "<1.0.0"
