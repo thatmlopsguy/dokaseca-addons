@@ -24,7 +24,7 @@ spec:
               repoURL: '{{metadata.annotations.addons_repo_url}}'
               revision: '{{metadata.annotations.addons_repo_revision}}'
               files:
-                - path: 'kargo/addons/*.yaml'
+                - path: 'configs/kargo/addons/*.yaml'
   template:
     metadata:
       name: kargo-{{addon}}
