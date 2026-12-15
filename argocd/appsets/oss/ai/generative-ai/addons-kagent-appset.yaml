@@ -84,6 +84,10 @@ spec:
         name: '{{name}}'
       syncPolicy:
         automated: {}
+        # The substrate ate-api-server NetworkPolicy only admits namespaces with this label
+        managedNamespaceMetadata:
+          labels:
+            ate.dev/api-access: 'true'
         syncOptions:
           - CreateNamespace=true
           - ServerSideApply=true
