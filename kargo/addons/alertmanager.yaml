@@ -6,3 +6,8 @@ chart:
   repoURL: https://prometheus-community.github.io/helm-charts
   name: alertmanager
   semverConstraint: "^2.0.0"
+# Custom promotion steps run as Argo Workflows (kargo/common/argo-workflows)
+argoWorkflows:
+  preTemplate: addon-promotion-hook
+  postTemplate: addon-promotion-hook
+  tiers: [dev]
