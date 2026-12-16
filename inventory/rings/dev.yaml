@@ -265,7 +265,7 @@ addons:
   opensearch-dashboards:
     version: 3.9.0
   otel-operator:
-    version: 0.128.0
+    version: 0.132.0
   paralus:
     version: 0.3.1
   parca:
