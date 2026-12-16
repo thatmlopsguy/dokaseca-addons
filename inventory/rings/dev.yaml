@@ -337,7 +337,7 @@ addons:
   uptrace:
     version: 2.1.0
   vcluster:
-    version: 0.38.0
+    version: 0.38.1
   vector:
     version: 0.62.1
   velero:
