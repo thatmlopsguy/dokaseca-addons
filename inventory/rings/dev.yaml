@@ -273,7 +273,7 @@ addons:
   perses:
     version: 0.24.0
   polaris:
-    version: 6.0.1
+    version: 6.0.2
   policy-controller:
     version: 0.10.8
   prometheus-adapter:
