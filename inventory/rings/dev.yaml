@@ -271,7 +271,7 @@ addons:
   parca:
     version: v0.25.0
   perses:
-    version: 0.24.0
+    version: 0.24.2
   polaris:
     version: 6.0.1
   policy-controller:
