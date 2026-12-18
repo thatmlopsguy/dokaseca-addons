@@ -133,7 +133,7 @@ addons:
   kafbat-ui:
     version: 1.6.5
   kai-scheduler:
-    version: v0.9.18
+    version: 0.19.3
   kargo:
     version: 1.12.9
   karpor:
