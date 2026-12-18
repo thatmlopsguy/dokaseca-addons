@@ -253,7 +253,7 @@ addons:
   open-feature:
     version: 0.9.4
   opencost:
-    version: 2.5.35
+    version: 2.5.37
   openebs:
     version: 4.6.2
   openfga:
