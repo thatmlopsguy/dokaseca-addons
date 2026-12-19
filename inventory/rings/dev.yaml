@@ -93,7 +93,7 @@ addons:
   fluentbit:
     version: 0.58.3
   forgejo:
-    version: 17.3.3
+    version: 17.3.5
   gateway-api:
     version: v1.4.0
   gateway-api-inference:
